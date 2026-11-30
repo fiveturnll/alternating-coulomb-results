@@ -1,0 +1,54 @@
+Exact rational bounds and regenerated interval certificates
+Conservative margins for T and the Coulomb coefficient: 0.000211113711 0.000823449192
+Closed rational charts: [('small', 1), ('row1Common', 3), ('row1Large', 1), ('row2Common', 3), ('row2Large', 1), ('row3Common', 6), ('row3Large', 1)] total 16
+CubicCharts.lean SHA256: 1e7545a046d67436cfb14728ec698b0a80d08ff983b5b66839e6e8f8cee0356c
+
+Clean Lean source replay, --trust=0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+CoulombChain.Cell
+CoulombChain.Series
+CoulombChain.Density
+CoulombChain.Order
+CoulombChain.Positions
+CoulombChain.CoulombConstant
+CoulombChain.SharperBound
+CoulombChain.FourImages
+CoulombChain.FourGeometry
+CoulombChain.TwoShape
+CoulombChain.FourThreshold
+CoulombChain.GlobalPairs
+CoulombChain.OddInterpolation
+CoulombChain.LocalRemainder
+CoulombChain.GlobalGeometry
+CubicCharts
+CubicBounds
+'Cubic.pair_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.contrast_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicForce
+'Cubic.selected_grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.long_block_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.short_force_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicObstruction
+'Cubic.force_upper_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicCharge
+'Cubic.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicCell
+'Cubic.box_cell_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent floating-point image sums and force comparisons
+T*=0.192211416597116, clipping interval [0.759364372216230, 1.594665181654084]
+Free-scale inequality with the all-gap penalty: 280 cells, N=2,4,6,10,24,48,80.
+Minimum surplus among sampled nonuniform cells: 0.000651398373.
+Successive gap changes independently recomputed: 153.
+Cross-bond forces against independent image-energy derivatives: 24, max absolute difference 2.37e-08.
+p=3, rho_*=0.438419224712052
+p=3.05, rho_*=0.445475136365391
+p=3.5, rho_*=0.498855112317568
+p=4, rho_*=0.543003750762958
+p=5.25, rho_*=0.616638362639356
+Fixed-density and shape inequalities in periodic images: 240 cells.
+One long gap, rho=0.8 rho_*, p=3, N=32,128,512,2048,8192; energy above the infimum: 0.00225254, 0.000612839, 0.000156357, 3.92861e-05, 9.83383e-06
+One long gap, rho=0.8 rho_*, p=4, N=32,128,512,2048,8192; energy above the infimum: 0.00468895, 0.00127099, 0.000324055, 8.14095e-05, 2.03771e-05
+Force reversal p=1.5, N=48, g=24: image derivative -0.0456609036, analytic upper bound -0.00173829937.
+Force reversal p=2, N=160, g=80: image derivative -0.00193807399, analytic upper bound -3.88347021e-05.
+Force reversal p=2.5, N=20000, g=10000: image derivative -1.11566806e-07, analytic upper bound -1.04878488e-09.
