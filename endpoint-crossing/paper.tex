@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype,xcolor}
+\geometry{left=25mm,right=25mm,top=20mm,bottom=20mm}
+\definecolor{teal}{HTML}{175260}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Energy bounds at the crystal-dimer crossing of an alternating Coulomb chain},
+  pdfauthor={Alternating Coulomb Chain Project}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{d_p}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1em}
+\title{\bfseries Energy bounds at the crystal--dimer crossing\\ of an alternating Coulomb chain}
+\author{Alternating Coulomb Chain Project}
+\date{Research preprint \quad 1 December 2026}
+\begin{document}
+\maketitle
+\vspace{-0.6\baselineskip}
+\begin{abstract}
+For a one-dimensional strictly alternating chain with pair potentials
+$r^{-p}\pm r^{-1}$, the optimal crystal and the isolated neutral dimer have
+the same energy per particle at $p=r_2=2.798751678992\ldots$.
+We prove the common lower bound for every open chain of at most seven
+particles with arbitrary positive gaps. The bound also holds at arbitrary
+even period when one charge sublattice is equidistant. When both are
+irregular, we give sufficient conditions permitting disordered dense pieces,
+long gaps and certain clusters of moderately wide gaps. An eight-particle
+example rules out closing a single wide gap as a general energy-decreasing
+step. The unrestricted exponent boundary remains in $[r_2,2.85]$.
+\end{abstract}
+
+\section{The comparison at the crossing}
+Charges alternate along ordered points on the line. For like charges take
+potential $r^{-p}+r^{-1}$ and for unlike charges take $r^{-p}-r^{-1}$,
+where $p>1$. Measure length in units of the optimal isolated-dimer bond
+$\dd=p^{1/(p-1)}$, and energy in units of $1/\dd$. If $r_{ij}$ is the distance
+in these units, the total energy of a finite open chain is
+\[
+  U=P_p/p-B,\qquad
+  P_p=\sum_{i<j} r_{ij}^{-p},\qquad
+  B=\sum_{i<j}(-1)^{j-i+1}r_{ij}^{-1}.
+\]
+For an even periodic cell, count right neighbors once in increasing order
+of particle index and divide by the particle count for the per-particle energy.
+Set $L=\log 2$ and $d=1-1/p$. At the solution of
+$2\zeta(p)=(2L)^p$, the optimal crystal gap is $h=2L$ in dimer units.
+Its per-particle energy $e_0=-d/2$ equals half the optimal dimer energy.
+Denisov and Denisova identified this physical crossing \cite{denisov}.
+
+In the fixed-density problem let $p_\dagger$ be the left endpoint of the ray
+on which the all-period critical density is
+$\rho_*=[L/(p\zeta(p))]^{1/(p-1)}$ in the original units. The preceding
+paper \cite{base} gives $r_2\le p_\dagger\le2.85$. Its finite-open-chain
+criterion reduces equality $p_\dagger=r_2$ to $U\ge ne_0$ for all $n$ and
+all positive gaps at $p=r_2$. For a fixed shape optimization over scaling
+$r_{ij}\mapsto a r_{ij}$ gives the equivalent inequality
+\begin{equation}\label{shape}
+ B\ \le\ (n/2)^{1-1/p}P_p^{1/p}.
+\end{equation}
+Indeed, if $B>0$ the minimum of $a^{-p}P_p/p-a^{-1}B$ is
+$-d(B^p/P_p)^{1/(p-1)}$. If $B\le0$ the energy bound is immediate.
+
+\section{Open chains with unrestricted gaps}
+\begin{theorem}\label{finite}
+At $p=r_2$, every finite open alternating chain with $1\le n\le7$ particles
+and arbitrary positive gaps satisfies $U\ge ne_0$.
+\end{theorem}
+For even $n$, first increase gaps shorter than one to one. Across a gap $g$,
+each alternating end has Laplace factor $A=1-e^{-xt}A_{\rm next}\in[0,1]$.
+Consequently the derivative of the Coulomb energy with respect to $g$ is
+at most $g^{-2}$, while the nearest-neighbor repulsion contributes
+$-g^{-p-1}$. This modification lowers energy for $g<1$. Partition the
+ordered particles into neutral pairs. For pair width $a$ let
+$V(a)=a^{-p}/p-a^{-1}+d\ge0$. If $a,b$ are two widths and $u$ is the
+gap between their nearest particles, their total cross-interaction is
+\[
+ W(u;a,b)=\frac1p\sum_{s\in(0,a,b,a+b)}(u+s)^{-p}
+ -\left[\frac1u-\frac1{u+a}-\frac1{u+b}+\frac1{u+a+b}\right],
+\]
+where the four entries in the sum are counted with multiplicity. For
+$u,a,b\ge1$ and $2\le p\le14/5$, the mixed derivative in $a,b$ is
+$(p+1)(u+a+b)^{-p-2}-2(u+a+b)^{-3}\le0$. Integration and symmetry give
+$2W(u;a,b)\ge W(u;a,a)+W(u;b,b)$. The scalar inequality
+\[
+ \left(1+\frac{2x^3}{(1+x)(1+2x)}\right)^{14/5}
+ < 1+x^{14/5}+2\left(\frac{x}{1+x}\right)^{14/5}
+                    +\left(\frac{x}{1+2x}\right)^{14/5}
+\]
+implies $V(a)+W(u;a,a)>0$ by norm monotonicity and scale optimization,
+with $x=a/u$. The two tails follow analytically. Between $1/32$ and $5/2$
+the certificate covers 255 closed intervals. Each adverse pair interaction
+can thus be paid using $(V(a)+V(b))/2$. With at most three neutral pairs
+each pair is charged at most twice.
+
+For odd $n>1$, scale the shortest gap to one. In reciprocal-gap coordinates
+the domain is a union of faces of the unit cube. Zero coordinates include
+separated pieces at infinite distance. Both $P_{14/5}$ and $B$ are
+coordinatewise increasing. For $B$ this follows from the two nonnegative
+alternating end factors across the moving bond. Since
+$16/25<1-1/r_2$ and $r_2<14/5$, a sufficient test on a closed box with lower
+and upper corners $\ell,h'$ is
+\[
+       P_{14/5}(\ell)^{5/14}>(2/n)^{16/25}B(h').
+\]
+Two arithmetic implementations certify the faces for every shortest-bond
+position up to reflection. The rational implementation uses integer fifth
+roots. The second uses lower secants extrapolated from the preceding segment
+of a convex power and outward reciprocal bounds, with an exact final integer
+comparison. Their seven-particle counts are 3,337,369 and 3,337,378 boxes,
+both of maximum depth 27. The one-particle assertion follows from $U=0$.
+
+\section{Unbounded period and dense open pieces}
+\begin{theorem}\label{geometric}
+Take $p=r_2$ and $c=8/5$ in dimer units.
+\begin{enumerate}
+ \item In any even period, if either charge sublattice is equidistant and the
+ opposite charges occupy arbitrary positions in the intervening intervals,
+ the mean energy is at least $e_0$. Equality requires the optimal uniform chain.
+ \item Every open piece with $n\ge3$ and all internal gaps at most $c$ has
+ $U>ne_0+1/160$. For odd $n\ge3$ the reserve exceeds $1/125$.
+ \item An open chain or even periodic chain has mean energy at least $e_0$
+ if each gap belongs to $(0,c]\cup[200,\infty)$. Gaps in $(c,200)$ are also
+ allowed if the eleven bonds immediately on each side of each such gap
+ all belong to $[13/10,3/2]$.
+\end{enumerate}
+\end{theorem}
+For part 1 put the fixed charges at $iD$ and their neighbors at $iD+a_i$.
+The cross-sublattice contribution equals the average of the contributions
+of two-site cells with offsets frozen successively at $a_i$. The mobile
+like-charge contribution is bounded below by its equal-spacing value by
+strict convexity at each neighbor rank and periodicity. Subtracting a common
+reference first makes the Coulomb differences summable. Equality forces
+constant offsets. Write $z=\min(a_i/D,1-a_i/D)$. For $z\le1/8$ a positive
+series bounds the attractive correction from all but the shortest pair.
+On $[1/8,1/2]$ the even expansions in $w=(1-2z)^2$ and their tail bounds
+give a strictly positive shape margin away from $w=0$, using 776 intervals.
+The optimal overall scale at $w=0$ fixes the uniform gap $h$.
+
+For part 2 raise subunit gaps as in Theorem~\ref{finite}. Closing a compact
+piece by a bond $c$ gives a periodic chain with a nonnegative sum of
+neighboring local terms $H(x,y)$ above the crystal energy. The closing
+interaction is the interaction of the finite left piece with its periodic
+right half-line. Subtracting this interaction imports the local reserve
+into the open-chain bound. The proof in \file{SURFACES.md} encloses both
+ends by alternating Laplace sums, with rigorous integral tails for repulsion.
+An integer maximization charges adverse endpoint variations against the
+local terms once. The finite cyclic calculation covers $3\le n\le384$.
+At $n\ge385$ the first 192 endpoint terms from each side are disjoint,
+giving a single bound uniform in $n$.
+
+For part 3 remove a dense piece across gaps of length at least $G=200$.
+For even size, both exterior interactions cost at most
+$2c/[(1+c)G]+2c/G^2<1/160$. For odd size the like-signed interaction
+between the remaining exteriors gives a credit. The resulting loss is at
+most $3/(2G)+2c/G^2<1/125$. Each piece pays its own cost. The remaining
+monomers and dimers satisfy the sparse bound: if every two consecutive gaps
+include one of length at least 16, the dimer lower bound holds for every
+$11/4\le p\le14/5$. A gap with the eleven controlled neighbors has a strictly
+positive opening cost from $c$, allowing those gaps to be closed first.
+
+\section{Isolated clusters on irregular backgrounds}
+Mark each bond of length $g>c$. Indices and distances in this section refer
+to bond positions in the \emph{infinite periodic extension} of an even cell.
+\begin{theorem}\label{marks}
+If any two distinct same-parity marks have index distance greater than 256,
+the total cell energy for $N$ particles is at least $Ne_0+M/100000$, where
+$M$ counts marked bonds in the cell. The same estimate permits isolated
+same-parity components from the table below. Each component member must
+have distance greater than 256 from every mark outside that component.
+The marked lengths can vary independently up to their listed cap.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Marks & Internal index separation & Upper length per mark\\ \midrule
+2 & 2 & $7/4$\\
+2 & even, 4 through 126 & $2$\\
+2 & even, 128 through 256 & unbounded\\
+3 or 4 & step 2 & $163/100$ or $323/200$, respectively\\
+5 through 8 & step 2 & $321/200$\\
+9 through 24 & step 2 & $641/400$\\ \bottomrule
+\end{tabular}
+\end{center}
+Opposite-parity singleton marks may be adjacent with unbounded lengths.
+To apply the result to an open chain, append a gap tending to infinity and
+require the index and cap hypotheses for the repeated list, doubling its
+period for odd particle count. This gives $U\ge ne_0+(M+1)/100000$ when
+$M$ counts the original internal marks.
+
+Clamp all marked bonds to $c$. In the energy difference for opening one
+bond, an opening at odd index distance is favorable by the recurrence for
+the alternating end factors and monotonicity of the repulsive sums.
+At even distance $k$, with openings $\delta,\eta$ above $c$, the mixed
+energy difference is bounded below by $-D_k$, where
+\[
+ z=2c+k-1,\qquad D_k=\frac1z-\frac1{z+\delta}-\frac1{z+\eta}
+                               +\frac1{z+\delta+\eta}.
+\]
+The repulsive mixed difference is nonnegative. For charge, both outer
+alternating factors lie in $[0,1]$. The two cut bonds and the $k-1$
+intervening bonds give distance at least $z$. Integration against
+$e^{-zt}(1-e^{-\delta t})(1-e^{-\eta t})$ bounds the adverse term.
+Telescoping the openings gives one debit per interacting same-parity pair.
+Nearby partners share this debit. Outside a shared prefix of 256 bonds the
+tail error has an explicit integral bound. The compact local terms within
+48 bonds of a mark are apportioned among all marks reaching them. Their
+fractions sum to at most one. An outward interval program bounds the actual
+opening plus its local reserve after these charges and a curvature
+correction between adjacent nodes. For the 24-mark component the certified
+lower bound per mark exceeds $0.00001083$. The detailed construction and
+its limiting argument are in \file{ISOLATED.md}.
+
+\section{Obstructions and verification scope}
+For the eight-particle open chain with gaps
+$(a,c,a,g,a,c,a)$, $a=6/5$, direct evaluation with outward powers gives
+\[
+ U(17/10)-U(8/5)<-1/2500,\qquad U(17/10)>8e_0+1/100 .
+\]
+Thus a local closing step can raise the energy even though the desired
+crystal lower bound holds for this particular chain. The four-bond periodic
+cell $(2,1,13,1)$ provides a second obstruction. Freezing each neighboring
+gap pair into its own period-two cell and replacing $B$ by the average
+of these frozen attractions can violate the periodic shape comparison
+with the actual repulsion held fixed. The cell itself obeys the comparison.
+
+There is also a quantitative relation between finite and periodic problems.
+Let $e_K$ be the infimum of the energy per particle over $K$-particle open
+chains, and $e_\infty$ the corresponding free infimum over even periods.
+A cut at gap $g$ costs at most $d$ in the lower estimate because the
+interaction across it is at least $g^{-p}/p-g^{-1}\ge-d$. Cutting a long
+multiple of a period into $K$-particle pieces gives the first inequality in
+\[
+                       e_K-d/K\le e_\infty\le e_K .
+\]
+For the second inequality, repeat an open piece with gaps tending to
+infinity, using two copies for odd particle count. The remaining error at
+finite $K$ leaves the arbitrary-length problem open.
+
+The mathematical supplements distinguish analytic tails, continuous interval
+certificates, and direct arithmetic checks of specified coordinates.
+\file{RESEARCH.md} also proves unsigned variance and signed remainder
+identities for the exponential kernel at every even period. Four Lean files
+check eleven auxiliary statements. The passage to the full energy and the
+geometric hypotheses of Theorems~\ref{finite}--\ref{marks} use the written
+proofs and executable certificates. The repository includes both arithmetic
+implementations of the odd-chain cover and commands in \file{CHECKS.md}.
+
+\paragraph{Related work.}
+Bétermin, Knüpfer and Nolte treat $p>q>1$ in Theorem 2.8 and discuss the
+Coulomb tail $q=1$ as a direction for extension \cite{bkn}. Bétermin,
+Šamaj and Travěnec analyze the equidistant and bipartite families at fixed
+density \cite{bst}. Here the endpoint statements specify separately the
+period, boundary conditions and allowed disorder. Eight particles is the
+first open-chain size for which arbitrary positive gaps remain untreated.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{denisov} S. I. Denisov and E. S. Denisova,
+Ground state, vibrational spectrum, and deterministic transport of a chain
+of charged particles. \emph{Phys. Rev. B} \textbf{68}, 064301 (2003).
+\href{https://doi.org/10.1103/PhysRevB.68.064301}{doi:10.1103/PhysRevB.68.064301}.
+\bibitem{bkn} L. Bétermin, H. Knüpfer and F. Nolte, Note on crystallization
+for alternating particle chains. \emph{J. Stat. Phys.} (2020).
+\href{https://doi.org/10.1007/s10955-020-02603-2}{doi:10.1007/s10955-020-02603-2}.
+\bibitem{bst} L. Bétermin, L. Šamaj and I. Travěnec, Equidistant versus
+bipartite ground states for 1D classical fluids at fixed particle density.
+\emph{Anal. Math. Phys.} (2025).
+\href{https://doi.org/10.1007/s13324-025-01076-4}{doi:10.1007/s13324-025-01076-4}.
+\bibitem{base} Alternating Coulomb Chain Project, Short bonds and sharp
+crystallization thresholds in alternating Coulomb chains. Research preprint,
+30 November 2026, Proposition 3.
+\href{https://github.com/fiveturnll/alternating-coulomb-results/blob/4933f19aacdc29aba6852050d9e4313ec443b263/short-bonds/paper.pdf}{Fixed manuscript and repository}.
+\end{thebibliography}
+\end{document}
