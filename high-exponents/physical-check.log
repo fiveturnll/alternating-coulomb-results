@@ -1,0 +1,5 @@
+Coordinate checks: 176 nonuniform configurations. No energy below uniform at either tested density.
+Largest single-shape crossing density in this finite selection: 0.541781709486 (N=65536)
+N=1024, interior spacing .997, crossing density 0.519650861804
+N=8192, interior spacing .997, crossing density 0.538986036233
+N=65536, interior spacing .997, crossing density 0.541781709486

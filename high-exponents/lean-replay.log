@@ -1,0 +1,17 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ChainData
+ChainArithmetic
+'ChainCertificate.quarticFirst' does not depend on any axioms
+'ChainCertificate.quarticSecond' does not depend on any axioms
+'ChainCertificate.quarticThird' does not depend on any axioms
+'ChainCertificate.fractionalFirst' does not depend on any axioms
+'ChainCertificate.fractionalSecond' does not depend on any axioms
+'ChainCertificate.quarticAtOne' does not depend on any axioms
+'ChainCertificate.fractionalAtOne' does not depend on any axioms
+ChainReal
+'ChainCertificate.quartic_positive_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainCertificate.fractional_positive_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChainObstruction
+'ChainCertificate.binary_coulomb_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainCertificate.quartic_contact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainCertificate.quartic_contact_not_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]

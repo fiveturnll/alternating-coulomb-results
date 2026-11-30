@@ -1,0 +1,8 @@
+p=4: degree 33, lower bound 1/100000, 3 Bernstein intervals
+  [0,1/2] minimum coefficient > 194099/10000000
+  [1/2,3/4] minimum coefficient > 786/10000000
+  [3/4,1] minimum coefficient > 918/10000000
+p=49/12: degree 67, lower bound 1/1000, 2 Bernstein intervals
+  [0,1/2] minimum coefficient > 1092205/10000000
+  [1/2,1] minimum coefficient > 17367/10000000
+All exact rational assertions passed.
