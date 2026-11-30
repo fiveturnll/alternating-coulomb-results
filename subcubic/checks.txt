@@ -1,0 +1,60 @@
+Primary exact-arithmetic certificates
+Constants: T > 0.1954, 0.74 < m < 0.744, shell cost < 1.0581.
+Long-gap interval leaves: [43, 21, 67, 37, 25, 76]
+Pointwise tail ceiling: 727593/42995907500 ; integrated tail ceiling: 351361/212617125
+Retained force integral lower bound: 21/10000
+Continuous four-gap cover: 29896 Taylor leaves, 257 analytic leaves; maximum depth 27.
+
+Independent exact four-gap cover
+Independent vertex interpolation: 9937 interpolation leaves, 123 analytic leaves, maximum depth 23.
+
+Lean 4.19.0 --trust=0, clean build from source
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Subcubic.forcePartition' depends on axioms: [propext]
+'Subcubic.upperPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subcubic.kernelAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subcubic.momentMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent coordinate and periodic image checks (NumPy/SciPy)
+Free-scale cells 175, fixed-density comparisons 875, single-coordinate changes 137, raw-shell/image checks 6.
+Smallest sampled strict nonuniform free-energy excess 0.0004653681492.
+One growing gap, rho=0.8 rho*, N = (8, 32, 128, 512, 2048, 8192)
+Excesses above infimum: 0.005424747032 0.001910181542 0.0005136654204 0.0001303185615 3.267044352e-05 8.171259625e-06
+
+Exact lower-exponent certificate
+p=2.79: old single-gap coupling in (0.1988162, 0.1988164).
+Tangent excess < -8e-6. Normalized cell energy excess < -6e-13.
+Explicit N=10^29, epsilon=10^-7, analytic shell cutoff K=10^14.
+rho_c(2.79) > (0.198905)^(100/179); density witness in (0.40567846617, 0.40567846619).
+
+Earlier cubic and odd-shell modules, clean build from source
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+CoulombChain.Cell
+CoulombChain.Series
+CoulombChain.Density
+CoulombChain.Order
+CoulombChain.Positions
+CoulombChain.CoulombConstant
+CoulombChain.SharperBound
+CoulombChain.FourImages
+CoulombChain.FourGeometry
+CoulombChain.TwoShape
+CoulombChain.FourThreshold
+CoulombChain.GlobalPairs
+CoulombChain.OddInterpolation
+CoulombChain.LocalRemainder
+CoulombChain.GlobalGeometry
+CubicCharts
+CubicBounds
+'Cubic.pair_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.contrast_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicForce
+'Cubic.selected_grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.long_block_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.short_force_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicObstruction
+'Cubic.force_upper_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicCharge
+'Cubic.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicCell
+'Cubic.box_cell_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
