@@ -9,12 +9,12 @@ Two species alternate in an ordered periodic chain. Like charges interact throug
 | 指数或构形 | 项目结果 | 证明与验证材料 |
 | --- | --- | --- |
 | $p=2$，任意正偶数周期 | 精确值 $\rho_c=28\zeta(3)/\pi^4\approx0.345528255435$。每个固定偶数周期均有同一阈值，临界及以上唯一取到，低于临界可用二聚化扰动降能。 | [English paper](inverse-square/paper/threshold.pdf) · [中文证明](inverse-square/paper/Coulomb_Chain_Global_Exact_Threshold_ZH.md) · [原始坐标级 Lean 项目](inverse-square/README.md) |
-| 每个实数 $p\ge 49/12$，任意偶数周期 | 精确值 $\rho_c(p)=\rho_*(p)=[L/(p\zeta(p))]^{1/(p-1)}$。达到临界密度时及以上，等距链在每个周期唯一取到最低能量。低于临界时，所有有限周期的能量下确界为 $\zeta(p)\rho_*^p-L\rho_*$，各个有限周期的能量都严格高于此值。 | [解析证明](high-exponents/proof.zh.md) · [PDF](high-exponents/proof.zh.pdf) · [插值和跨指数引理](high-exponents/lemmas.zh.md) · [证明检查](high-exponents/README.md) |
-| $p=4$ | 下界 $[L/(4\zeta(4))]^{1/3}\approx0.543003750763$，上界 $[3907/(250\pi^4)]^{1/3}\approx0.543377065339$。与此前上界 $(16/\pi^4)^{1/3}$ 相比，区间宽度减少 $91.97\%$。精确值仍待确定。 | [区间定理及两体傅里叶方法的障碍](high-exponents/proof.zh.md) · [Lean 障碍见证](high-exponents/ChainObstruction.lean) |
+| 每个实数 $p\ge 224/55$，任意偶数周期 | 精确值 $\rho_c(p)=\rho_*(p)=[L/(p\zeta(p))]^{1/(p-1)}$。达到临界密度时及以上，等距链在每个周期唯一取到最低能量。低于临界时，所有有限周期的能量下确界为 $\zeta(p)\rho_*^p-L\rho_*$，各个有限周期的能量都严格高于此值。 | [解析证明](quartic-endpoint/proof.zh.md) · [PDF](quartic-endpoint/proof.zh.pdf) · [插值和跨指数引理](high-exponents/lemmas.zh.md) · [Lean 与复算包](quartic-endpoint/verification.zip) |
+| $p=4$ | 下界 $[L/(4\zeta(4))]^{1/3}\approx0.543003750763$，上界 $[15599/(1000\pi^4)]^{1/3}\approx0.543040752482$。与上一版上界 $0.543377065339$ 相比，未定区间宽度缩小约 $90.09\%$。精确值仍待确定。 | [区间定理及两体傅里叶方法的障碍](quartic-endpoint/proof.zh.md) · [Lean 障碍见证](high-exponents/ChainObstruction.lean) |
 | $p=3$ | 临界密度的两端约为 $0.438419224712$ 和 $0.487532379168$，精确值仍待确定。 | [全周期上界](high-exponents/lemmas.zh.md) |
 | $p\ge3$，部分构形 | 在单胞内至多四处间距大于最短间距时，所有偶数周期的精确阈值为 $\rho_*(p)$。在此密度及以上，短周期 $N=2,4,6,8$ 的全部正间距也已覆盖。 | [单个加长间距](single-gap/proof.zh.md) · [多个加长间距与短周期](sparse-gaps/proof.zh.md) |
 
-The inverse-square theorem has an end-to-end Lean proof from the periodic coordinates and the physical energy. For $p\ge49/12$ and the quartic bound, the manuscript gives analytic proofs. The accompanying Lean checks establish positivity of two explicit polynomial lower bounds on the entire real unit interval, a negative-frequency witness for the quartic auxiliary-kernel method, and a trigonometric inequality for integer-lattice occupancy. Integral representations, their connection to the rational bounds, and the passage to infinite periodic energy use the written proof. The high-exponent paper counts each pair once. The inverse-square paper uses a two-sided energy, twice the one-sided convention; the transition density is the same.
+The inverse-square theorem has an end-to-end Lean proof from the periodic coordinates and the physical energy. For $p\ge224/55$ and the quartic bound, the manuscript gives analytic proofs. The current Lean supplement proves positivity of 15 explicit polynomials on the entire real unit interval. Earlier Lean files also certify a negative-frequency witness for the quartic auxiliary method and a trigonometric inequality for integer-lattice occupancy. Integral representations, their connection to the rational bounds, and the passage to infinite periodic energy use the written proof. The high-exponent paper counts each pair once. The inverse-square paper uses a two-sided energy, twice the one-sided convention; the transition density is the same.
 
 ## 文献与本项目的贡献
 
@@ -27,10 +27,10 @@ Bétermin、Knüpfer 和 Nolte 在模型（2.4）的定理 2.8 后讨论了向 $
 在本目录执行下面的命令。第一项只需 Python 3 标准库。第二项使用 Lean 4.19.0 和 mathlib4 的 `v4.19.0`，对应提交 `c44e0c8ee63ca166450922a373c7409c5d26b00b`。
 
 ```sh
-python3 high-exponents/verify.py
-bash high-exponents/replay_lean.sh /path/to/mathlib4
+python3 quartic-endpoint/verify.py
+bash quartic-endpoint/replay.sh /path/to/mathlib4
 ```
 
-[平方反比 Lean 的构建命令](inverse-square/README.md) · [任意实指数的长周期必要界](general-exponents/README.md) · [高指数编译日志](high-exponents/lean-replay.log) · [稀疏构形的独立整数复算](sparse-gaps/README.md)
+[平方反比 Lean 的构建命令](inverse-square/README.md) · [任意实指数的长周期必要界](general-exponents/README.md) · [端点编译日志](quartic-endpoint/lean.log) · [上一版高指数证明](high-exponents/proof.zh.md) · [稀疏构形的独立整数复算](sparse-gaps/README.md)
 
 **稿件与工具说明。** 本项目以研究预印本形式发布。OpenAI Codex 参与数学推导、稿件撰写、计算证书生成及 Lean 形式化。机器核验的范围在表内及各证明目录列明。四次幂的精确值和全部 $p>1$ 的分类仍然开放。
