@@ -1,0 +1,5 @@
+'EndpointArithmetic.logLowComparison' does not depend on any axioms
+'EndpointArithmetic.logHighComparison' does not depend on any axioms
+'EndpointArithmetic.expInputBelowOne' does not depend on any axioms
+'EndpointArithmetic.leftEndpointSign' does not depend on any axioms
+'EndpointArithmetic.rightEndpointSign' does not depend on any axioms

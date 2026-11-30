@@ -1,0 +1,21 @@
+p_switch 4.21093041198657481514074727
+p, critical coupling lower and upper, density lower and upper: 3.0 0.1922114165971164 0.237687820737345 0.4384192247120517 0.4875323791681379
+p, critical coupling lower and upper, density lower and upper: 4.0 0.1601063247490397 0.1642557160749494 0.5430037507629584 0.547654714461543
+p, critical coupling lower and upper, density lower and upper: 4.210930411986575 0.1539633216576118 0.1539633216576118 0.5583831629545322 0.5583831629545322
+p, critical coupling lower and upper, density lower and upper: 5.0 0.1336924731972495 0.1336924731972495 0.6046815802337035 0.6046815802337035
+p, critical coupling lower and upper, density lower and upper: 6.0 0.1135551363253806 0.1135551363253806 0.6472042441931978 0.6472042441931978
+resolvent identities: 80 max absolute discrepancy: 2.842170943040401e-14
+minorant tests: 80 smallest positive margin: 1.6653329028282204e-09
+spectral mesh: 920 two-channel evaluations
+Fourier inversion vs real-space samples: 64 max absolute discrepancy: 2.376741922383019e-05
+positive nonuniform physical comparisons: 735 smallest excess: 1.8879891340584818e-07
+p=6, coupling at 95% of critical, single void N, energy excess: 64 0.0020313033113928767
+p=6, coupling at 95% of critical, single void N, energy excess: 512 0.00048252103508633886
+p=6, coupling at 95% of critical, single void N, energy excess: 4096 -8.708013490651631e-05
+p=6, coupling at 95% of critical, single void N, energy excess: 65536 -0.00017401882087655744
+odd-gap occupation and strict interior Fourier mode: 816 finite cells
+low-density energy minus predicted infimum at .8 critical density, p: 4.210930411986575 N=64,512,4096,65536: [np.float64(0.0026589817119853643), np.float64(0.0003474957956529634), np.float64(4.367451880810114e-05), np.float64(2.7316463670490343e-06)]
+low-density energy minus predicted infimum at .8 critical density, p: 5.0 N=64,512,4096,65536: [np.float64(0.0032066865582972004), np.float64(0.0004172651981310671), np.float64(5.2415459513510676e-05), np.float64(3.2781201191323106e-06)]
+low-density energy minus predicted infimum at .8 critical density, p: 6.0 N=64,512,4096,65536: [np.float64(0.0037046954610729377), np.float64(0.00048067498873016756), np.float64(6.035977881718724e-05), np.float64(3.7747915432873036e-06)]
+low-density energy minus predicted infimum at .8 critical density, p: 9.0 N=64,512,4096,65536: [np.float64(0.004613618304159628), np.float64(0.0005964216620443219), np.float64(7.486148463548004e-05), np.float64(4.681427504815705e-06)]
+fractional cosine via spectral and periodized formulas: 12 max absolute discrepancy: 1.5765e-45
