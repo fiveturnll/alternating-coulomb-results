@@ -1,0 +1,4 @@
+verified infinite-image and integral formulas on 42 configurations
+maximum absolute discrepancy in either coefficient: 8.881784197001252e-16
+double-counted excess energy at the candidate density, h=1: [(2, np.float64(0.03724350199558141)), (4, np.float64(0.025863658119577027)), (6, np.float64(0.01638696654762911)), (12, np.float64(0.00715152378017142))]
+independent arbitrary-cell cross-exponent comparisons: 240

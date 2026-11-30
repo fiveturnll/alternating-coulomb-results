@@ -1,0 +1,18 @@
+{
+  "parameter_cells": 361,
+  "integration_bins": 1280,
+  "fixed_point_bits": 80,
+  "sha256_csv": "83c618aadad83d17e3d8b12b26c60a53b5233687643cd13581be2a875f5236f8",
+  "min_lower_ratio_floor_1e6": [
+    [
+      513968,
+      "3/8",
+      "2/5"
+    ],
+    [
+      317394,
+      "256",
+      "None"
+    ]
+  ]
+}

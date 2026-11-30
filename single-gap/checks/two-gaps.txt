@@ -1,0 +1,4 @@
+two-gap configurations at the candidate density: 2205
+lowest double-counted excess and (N, separation, h1, h2): (np.float64(6.43267341809417e-05), (128, 2, 0.125, 0.125))
+independent all-image comparisons: 36 maximum coefficient error: 9.992007221626409e-16
+strict odd-to-inward-even comparisons: 1095
