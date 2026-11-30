@@ -1,0 +1,37 @@
+Exact rational verification and regeneration of the Lean charts
+Conservative margins for T and the Coulomb coefficient: 6.32015266e-06 6.73683397e-05
+Closed rational charts: [('small', 1), ('row1Common', 3), ('row1Large', 1), ('row2Common', 8), ('row2Large', 1)] total 14
+GapCharts.lean SHA256: 6aa8d3c168fd35fb19d22c493b57b8d7fee1f6aaf278e0fd14d1f046206c1681
+
+Lean clean build from source with --trust=0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+CoulombChain.Cell
+CoulombChain.Series
+CoulombChain.Density
+CoulombChain.Order
+CoulombChain.Positions
+CoulombChain.CoulombConstant
+CoulombChain.SharperBound
+CoulombChain.FourImages
+CoulombChain.FourGeometry
+CoulombChain.TwoShape
+CoulombChain.FourThreshold
+CoulombChain.GlobalPairs
+CoulombChain.OddInterpolation
+CoulombChain.LocalRemainder
+CoulombChain.GlobalGeometry
+GapCharts
+GapBound
+'GapBound.pair_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBound.contrast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuarticChain
+'GapBound.competing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBound.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBound.cell_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBound.coordinate_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent periodic image checks (floating point)
+p=4: 115 configurations, min Delta/<h>=0.160325725
+p=4.05: 115 configurations, min Delta/<h>=0.162781104
+p=5: 115 configurations, min Delta/<h>=0.201567728
+quartic certified density floor 0.542996600498531, candidate 0.543003750762958
