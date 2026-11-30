@@ -1,0 +1,51 @@
+CoulombChain.Fracture.single_gap_energy {N : ℕ} [NeZero N] {ρ σ p : ℝ} (he : Even N) (hr : 0 < ρ) (h : ρ ≤ σ)
+  (hp : 1 < p) :
+  CoulombChain.energy ((CoulombChain.Fracture.singleGap he hr h).toCell hr) p 1 ρ ≤
+    2 * CoulombChain.Fracture.bulk p σ + 4 * σ / ↑N
+CoulombChain.Fracture.bulk_necessary {p ρ : ℝ} (hp : 1 < p) (hr : 0 < ρ)
+  (h :
+    ∀ (n : ℕ) [inst : NeZero n] (X : CoulombChain.Positions n ρ),
+      CoulombChain.energy (CoulombChain.uniform n) p 1 ρ ≤ CoulombChain.energy (X.toCell hr) p 1 ρ) :
+  Real.log 2 / (p * CoulombChain.Fracture.Z p) ≤ ρ ^ (p - 1)
+CoulombChain.Fracture.below_bulk_density {ρ p : ℝ} (hp : 1 < p) (hr : 0 < ρ)
+  (h : ρ ^ (p - 1) < Real.log 2 / (p * CoulombChain.Fracture.Z p)) :
+  ∃ n,
+    ∃ (_hn : NeZero n),
+      ∃ X, CoulombChain.energy (X.toCell hr) p 1 ρ < CoulombChain.energy (CoulombChain.uniform n) p 1 ρ
+CoulombChain.Fracture.high_density {N : ℕ} [NeZero N] {p ρ : ℝ} (X : CoulombChain.Positions N ρ) (hp : 1 < p)
+  (hr : 0 < ρ) (h : Real.pi ^ 2 / (8 * p) ≤ ρ ^ (p - 1)) :
+  CoulombChain.energy (CoulombChain.uniform N) p 1 ρ ≤ CoulombChain.energy (X.toCell hr) p 1 ρ ∧
+    (CoulombChain.energy (X.toCell hr) p 1 ρ = CoulombChain.energy (CoulombChain.uniform N) p 1 ρ ↔
+      ∀ (i : ℤ), X.x i = ↑i / ρ)
+CoulombChain.Fracture.period_separation_band {p ρ : ℝ} (hp : 3 ≤ p) (hr : 0 < ρ) (hl : 66 / 125 ≤ p * ρ ^ (p - 1))
+  (hu : p * ρ ^ (p - 1) ≤ 57 / 100) :
+  (∀ (c : CoulombChain.Cell 2),
+      CoulombChain.energy (CoulombChain.uniform 2) p 1 ρ ≤ CoulombChain.energy c p 1 ρ ∧
+        (CoulombChain.energy c p 1 ρ = CoulombChain.energy (CoulombChain.uniform 2) p 1 ρ ↔
+          c = CoulombChain.uniform 2)) ∧
+    ∃ n,
+      ∃ (_hn : NeZero n),
+        ∃ X, CoulombChain.energy (X.toCell hr) p 1 ρ < CoulombChain.energy (CoulombChain.uniform n) p 1 ρ
+CoulombChain.Fracture.band_long_period {p ρ : ℝ} (hp : 3 ≤ p) (hr : 0 < ρ) (hl : 66 / 125 ≤ p * ρ ^ (p - 1))
+  (hu : p * ρ ^ (p - 1) ≤ 57 / 100) :
+  ∃ n,
+    ∃ (_hn : NeZero n),
+      ∃ X, 4 ≤ n ∧ CoulombChain.energy (X.toCell hr) p 1 ρ < CoulombChain.energy (CoulombChain.uniform n) p 1 ρ
+CoulombChain.Fracture.explicit_cubic :
+  (∀ (c : CoulombChain.Cell 2),
+      CoulombChain.energy (CoulombChain.uniform 2) 3 1 (21 / 50) ≤ CoulombChain.energy c 3 1 (21 / 50) ∧
+        (CoulombChain.energy c 3 1 (21 / 50) = CoulombChain.energy (CoulombChain.uniform 2) 3 1 (21 / 50) ↔
+          c = CoulombChain.uniform 2)) ∧
+    ∃ X,
+      CoulombChain.energy (X.toCell ⋯) 3 1 (21 / 50) <
+        CoulombChain.energy (CoulombChain.uniform 2048) 3 1 (21 / 50) - 1 / 10000
+'CoulombChain.Fracture.uniform_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.single_gap_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.below_bulk_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.bulk_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.two_site_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.high_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.period_separation_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.band_long_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.explicit_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoulombChain.Fracture.mode_kernel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+2047 gaps = 16/7, final gap = 592/3
+rational upper bound for the double-counted energy difference = -887187/6400000000
+infinite image sum = -0.00097674964123036
+ordered direct cutoff at 1,024,000 neighbors = -0.00097674964122972
+p=3: dimer rho = 0.417744564109
+p=3: bulk necessary rho = 0.438419224712
+p=3: general sufficient rho = 0.641274915081
+crossing of the two analytic lower bounds at p = 2.778962262278

@@ -1,0 +1,15 @@
+✔ [2479/2493] Built CoulombChain.Cell
+✔ [2480/2493] Built CoulombChain.Series
+✔ [2481/2493] Built CoulombChain.Density
+✔ [2482/2493] Built CoulombChain.CoulombConstant
+✔ [2483/2493] Built CoulombChain.Order
+✔ [2484/2493] Built CoulombChain.Positions
+✔ [2485/2493] Built CoulombChain.Bulk
+✔ [2486/2493] Built CoulombChain.ModeKernels
+✔ [2487/2493] Built CoulombChain.CrackGeometry
+✔ [2488/2493] Built CoulombChain.CubicSums
+✔ [2489/2493] Built CoulombChain.CrackEnergy
+✔ [2490/2493] Built CoulombChain.TwoSite
+✔ [2491/2493] Built CoulombChain.GeneralThreshold
+✔ [2492/2493] Built CoulombChain
+Build completed successfully.
