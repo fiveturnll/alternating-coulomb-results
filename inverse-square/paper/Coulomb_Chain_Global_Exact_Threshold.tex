@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=24mm,right=24mm]{geometry}
+\usepackage{booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{23474B}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={The sharp crystallization density of an alternating Coulomb chain}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Alternating Coulomb chains}}
+\fancyhead[R]{\small\textcolor{ink}{Sharp crystallization density}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\headsep}{10pt}
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\unif}{U_\rho}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oddsub}{\substack{k\ge1\\ k\ \odd}}
+\newcommand{\tailsub}{\substack{k\ge3\\ k\ \odd}}
+\newcommand{\phis}{\overline\Phi}
+\newcommand{\sqs}{\overline S}
+\newcommand{\sechd}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The sharp crystallization density of an\\[3pt] alternating Coulomb chain}\par
+\vspace{3mm}
+{\normalsize Research manuscript \enspace$\cdot$\enspace 30 November 2026}
+\end{center}
+\begin{abstract}
+We determine when equal spacing minimizes the energy of a periodic chain of alternating unit charges with an inverse-square repulsion. At every prescribed even particle period the transition density is $28\zeta(3)/\pi^4$. Equal spacing is the unique minimizer at the transition as well as above it. Below it an arbitrarily small two-gap modulation lowers the energy. The proof compares finite-amplitude deformations across neighbor shells and gives a quartic stability bound independent of the period. A Lean~4 formalization covers the ordered physical energy limits, both directions of the transition, and the quantitative bound.
+\end{abstract}
+\sechd{1. Model and main result}
+Fix an even integer $N\ge2$ and a density $\rho>0$. Consider all ordered configurations $x_i<x_{i+1}$, indexed by $i\in\Z$, with $x_0=0$ and $x_{i+N}=x_i+N/\rho$. Charges alternate along the chain. The like-charge potential is $r^{-2}+r^{-1}$ and the unlike-charge potential is $r^{-2}-r^{-1}$. We use the energy per particle, counting both directions,
+\begin{equation}
+ E_\rho(X)=\lim_{n\to\infty}\frac2N\sum_{i=0}^{N-1}\sum_{k=1}^n
+ \left[\frac{1}{(x_{i+k}-x_i)^2}+\frac{(-1)^k}{x_{i+k}-x_i}\right].
+ \label{eq:energy}
+\end{equation}
+The equidistant chain is $(\unif)_i=i/\rho$. Put $Z_s=\sum_{k\ge1,\ k\ \odd} k^{-s}$ and
+\[
+ L=\frac{Z_3}{3Z_4}=\frac{28\zeta(3)}{\pi^4}=0.3455282554348016\ldots .
+\]
+\begin{theorem}\label{thm:main}
+For every even $N\ge2$, $\unif$ minimizes \eqref{eq:energy} over all such configurations if and only if $\rho\ge L$. In that range it is the unique minimizer with $x_0=0$. For $0<\rho<L$, a configuration with two periodically repeated gaps has strictly lower energy. Its gaps can be chosen arbitrarily close to $1/\rho$.
+\end{theorem}
+Writing $g_i=\rho(x_{i+1}-x_i)$ and $\av{f_i}=N^{-1}\sum_{i=0}^{N-1}f_i$, we also obtain, for every $\rho\ge L$,
+\begin{equation}
+ E_\rho(X)-E_\rho(\unif)\ \ge\ \frac{\rho\kappa}{2}\av{|g_i-1|}^{4},
+ \qquad \kappa=\tfrac3{16}-(Z_2-1)+3L(Z_3-1)>0.
+ \label{eq:stability}
+\end{equation}
+The exponent four is attained in order along the two-gap family at $\rho=L$.
+
+Denisov and Denisova studied this interaction family, free equilibrium spacings and vibrational stability~\cite{DD}. B\'etermin, Kn\"upfer and Nolte give a high-density result for $p>q>1$ and explicitly suggest the Coulomb tail $q=1$ after their Theorem~2.8~\cite{BKN}. Theorem~\ref{thm:main} treats this endpoint for $p=2$. B\'etermin, \v Samaj and Trav\v enec analyze the related fixed-density competition between equidistant and bipartite configurations~\cite{BST}.
+
+\newpage
+\sechd{2. Shell differences and a square identity}
+Let $s_{i,k}=\sum_{j=0}^{k-1}g_{i+j}$ denote the normalized distance to the $k$th neighbor. Define the deviations from the uniform chain by
+\[
+ D_k=\av{s_{i,k}^{-1}}-k^{-1},\qquad P_k=\av{s_{i,k}^{-2}}-k^{-2},
+ \qquad P=\sum_{k\ge1}P_k,\quad Q=\sum_{k\ge1}(-1)^kD_k .
+\]
+Both $D_k$ and $P_k$ are nonnegative by Jensen's inequality, since $\av{s_{i,k}}=k$. The identity $s_{i,jN+r}=jN+s_{i,r}$, $0\le r<N$, gives $|s_{i,k}-k|\le N$. Consequently the series of differences defining $Q$ is absolutely convergent for each fixed $N$ and the inverse-square series converges. The uniform Coulomb energy converges in the stated neighbor order by the alternating series test. Subtraction in this order yields
+\begin{equation}
+ E_\rho(X)-E_\rho(\unif)=2\rho(\rho P+Q).
+ \label{eq:gap}
+\end{equation}
+It therefore suffices on the upper side to prove strict positivity of $LP+Q$ for a nonuniform chain.
+
+For $a,b>0$ write $U=(a^{-1}+b^{-1})/2$, $V=(a+b)^{-1}$, and set
+\[
+ S(a,b)=(U-1)^2+(U-V-\tfrac12)^2,\qquad
+ \sqs=\av{S(g_i,g_{i+1})}.
+\]
+Using $2UV=1/(ab)$ gives the identity
+\[
+ S(a,b)=\tfrac12(a^{-2}+b^{-2})+V^2+V-3U+\tfrac54 .
+\]
+Take $a=s_{i,k}/k$ and $b=s_{i+k,k}/k$. The second block starts where the first ends. Their sum is $s_{i,2k}/k$. Averaging the identity, shifting the second block around the cell and dividing by $k^2$ yields
+\begin{equation}
+ P_k+P_{2k}+D_{2k}/k-3D_k/k
+ =k^{-2}\av{S(s_{i,k}/k,s_{i+k,k}/k)} . \label{eq:pair}
+\end{equation}
+As $k$ ranges over odd integers, all shells $k,2k$ in \eqref{eq:pair} are distinct. The unused inverse-square deficits are nonnegative. Keeping the right side for $k=1$ gives
+\begin{equation}
+ P\ge\sqs+\sum_{\oddsub}\big(3D_k/k-D_{2k}/k\big).
+ \label{eq:core}
+\end{equation}
+
+Define $\Phi(a)=(a-1)^4/[a(1+a)^2]$ and $\phis=\av{\Phi(g_i)}$. Two local inequalities will control the effect of the outer gaps in the next section. With $F=(\Phi(a)+\Phi(b))/2$, they are
+\begin{align}
+ U\left(\frac{a-b}{a+b}\right)^4&\le 4F,\label{eq:contrast}\\
+ \tfrac3{16}F&\le \tfrac13 S(a,b)+\tfrac25\frac{(a+b-2)^2}{4(a+b)}.\label{eq:local}
+\end{align}
+The exact algebraic verification is given in the appendix. For $a=g_i,b=g_{i+1}$, the average of the last quotient in \eqref{eq:local} is $D_2$. This follows by expanding it as $1/(a+b)-1/2+(a+b-2)/4$. Hence
+\begin{equation}
+ \tfrac3{16}\phis \le \sqs/3+\tfrac25D_2. \label{eq:budget}
+\end{equation}
+
+\newpage
+\sechd{3. Comparing an odd shell with its even neighbors}
+For odd $k\ge3$, define
+\[
+ \alpha_k=\frac{(k+1)(k-1)^2}{2k^3},\qquad
+ \beta_k=\frac{(k-1)(k+1)^2}{2k^3}.
+\]
+\begin{lemma}\label{lem:interp}
+Take any $a,b,c>0$ and $U=(a^{-1}+b^{-1})/2$. Then
+\begin{align}
+ \frac{1}{2}\left(\frac1{c+a}+\frac1{c+b}\right)
+ &\le \frac U{k^3}+\frac{\alpha_k}c+\frac{\beta_k}{a+c+b}
+       +\frac U{4k^2}\left(\frac{a-b}{a+b}\right)^4 .\label{eq:point}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $s=(a+b)/2$, $t=(a-b)/(a+b)$, $w=t^2<1$, $r=(c+s)/s>1$. Multiplication by $s$ makes the left side $r/(r^2-w)$, and $sU=1/(1-w)$. Put $m=(r^2-w)/(1-w)$. Then $m-r^2=(m-1)w\ge0$. Subtract the first three terms on the right of \eqref{eq:point} from the left side after scaling. Direct simplification gives
+\[
+ \left[\frac{r}{r^2-w}-\frac{1}{k^3(1-w)}-\frac{\alpha_k}{r-1}
+       -\frac{\beta_k}{r+1}\right] k^3m(m-1)(1-w)
+   =(m-kr)(k^2-m).
+\]
+Dividing only by positive factors, substitution of $m-r^2=(m-1)w$ and $x=m/k$ reduces the desired inequality to
+\begin{equation}
+ 4(x-r)(k-x)(kx-1)\le x(kx-r^2)^2. \label{eq:poly}
+\end{equation}
+Here $x>0$ and $kx=m\ge r^2$. If $x<r$, then $k>x$ by $kx\ge r^2>x^2$. If $x>k$, then $x\ge r$ by the same inequality. In either case the left side is nonpositive. In the remaining range $k\ge x\ge r\ge1$, the right side minus the left side of \eqref{eq:poly} expands as
+\begin{align*}
+ &x(x-r)^2(x+r)^2
+ +2(x-r)\big[x^2(x+r-2)+2\big](k-x)\\
+ &\hspace{32mm}{}+x\big[(x-2)^2+4(r-1)\big](k-x)^2.
+\end{align*}
+All three terms are nonnegative.
+\end{proof}
+Apply the lemma with $a=g_i$, $c=s_{i+1,k-1}$ and $b=g_{i+k}$. It compares the two length-$k$ spans with their common interior and their union. The endpoint cost in \eqref{eq:point} is bounded by $F/k^2$ by \eqref{eq:contrast}. Its average over $i$ is $\phis/k^2$. The constant contributions cancel since
+\[
+ k^{-3}+\alpha_k/(k-1)+\beta_k/(k+1)=1/k .
+\]
+We obtain
+\begin{equation}
+ D_k\le D_1/k^3+\alpha_kD_{k-1}+\beta_kD_{k+1}+\phis/k^2.
+ \label{eq:interp}
+\end{equation}
+No bound on the ratio of neighboring gaps entered the comparison.
+
+\newpage
+\sechd{4. Summation at the critical density}
+The identities $Z_2=\pi^2/8$, $Z_3=7\zeta(3)/8$, $Z_4=\pi^4/96$ give $3LZ_4=Z_3$. We use the rational bounds
+\begin{equation}
+ \frac13\le L\le\frac5{12},\qquad
+ C=(Z_2-1)-3L(Z_3-1)<\frac3{16}.\label{eq:constants}
+\end{equation}
+Indeed $Z_4\le Z_3\le Z_2$, $Z_4\ge1$, and $Z_2\le1+1/9+1/25+1/12<5/4$. The last estimate follows from $(2j+1)^{-2}\le[4j(j+1)]^{-1}$ for $j\ge3$ and telescoping. Using the first four odd terms in $Z_3$ gives
+\[
+ C\le Z_2-Z_3
+ \le (1+1/9+1/25+1/12)-(1+1/27+1/125+1/343)<3/16 .
+\]
+Put $w_k=1-3L/k$ for odd $k\ge3$. Then $0\le w_k\le1$ and $w_k$ increases with $k$. Combining \eqref{eq:core} with $Q$ gives
+\begin{align*}
+ LP+Q\ \ge\ L\sqs+(3L-1)D_1
+     +\sum_{e\ge2,\ e\ {\rm even}}D_e
+     -\sum_{\tailsub} w_k D_k
+     -L\sum_{\oddsub}D_{2k}/k .
+\end{align*}
+Use \eqref{eq:interp} in the negative odd sum. Its contributions to $D_1$ and $\phis$ are
+\begin{equation}
+ \sum_{\tailsub} w_k/k^3=3L-1,\qquad
+ \sum_{\tailsub} w_k/k^2=C.\label{eq:cancel}
+\end{equation}
+The first equality uses $3LZ_4=Z_3$. It cancels the complete $D_1$ term.
+
+For an even index $e\ge4$, interpolation consumes
+$(w_{e+1}\alpha_{e+1}+w_{e-1}\beta_{e-1})D_e$. The coefficient is at most $w_{e+1}$ because
+\[
+ 1-\alpha_{e+1}-\beta_{e-1}
+   =\frac{5e^2-1}{(e-1)^3(e+1)^3}\ge0.
+\]
+The remaining coefficient is at least $3L/(e+1)\ge 2L/e$. This covers the full $LD_{2k}/k$ charge whenever $e=2k$ with $k$ odd. For $e=2$, only $w_3\alpha_3$ is consumed and $L$ is charged separately. The remaining coefficient is
+\[
+ 1-w_3\alpha_3-L=(1-L)\,19/27\ge 2/5 .
+\]
+All comparisons can be summed absolutely by Section 2. Thus
+\begin{equation}
+ LP+Q\ge L\sqs+\tfrac25D_2-C\phis
+       \ge (\tfrac3{16}-C)\phis=\kappa\phis.\label{eq:master}
+\end{equation}
+The last inequality uses $L\ge1/3$ and \eqref{eq:budget}. Numerically $C=0.1800056766500756\ldots$ and $\kappa=0.0074943233499244\ldots$. Since $\Phi(a)>0$ for $a>0$, $a\ne1$, \eqref{eq:master} proves strict optimality at $L$. Since $P\ge0$, the same conclusion holds at all higher densities.
+
+\newpage
+\sechd{5. Sharpness and quantitative stability}
+For $|d|<1$ take $x_i=(i+d\,\mathbf1_{\{i\ {\rm odd}\}})/\rho$. Its gaps are $(1+d)/\rho,(1-d)/\rho$. They fit every even $N$. All even shells agree with those of $\unif$. In every odd shell $k$ the two normalized distances are $k-d$ and $k+d$, with equal multiplicity. With $y=d^2$ the resulting energy gap has the convergent expansion
+\begin{equation}
+ \frac{E_\rho(X_d)-E_\rho(\unif)}{2\rho}
+   =\sum_{j=1}^\infty y^j\big[(2j+1)\rho Z_{2j+2}-Z_{2j+1}\big].
+ \label{eq:dimer}
+\end{equation}
+For the inverse-distance term this follows from the geometric series for $[1-(d/k)^2]^{-1}$. For the inverse-square term, averaging the two signs in $(1\pm d/k)^{-2}$ retains the even powers with coefficients $2j+1$. The series of differences is absolutely convergent for $|d|<1$, as is seen by bounding all $Z_{2j+1}$ for $j\ge1$ by $Z_3$.
+
+The coefficient of $y$ is $3\rho Z_4-Z_3$. It is negative if $\rho<L$, proving the lower side of Theorem~\ref{thm:main} for every prescribed even $N$. It vanishes at $\rho=L$, where \eqref{eq:dimer} gives an $O(d^4)$ upper bound. To see a matching lower bound, Cauchy--Schwarz and $\av{g_i}=1$ give
+\[
+ \av{|g_i-1|}^2
+ \le 2\av{\frac{(g_i-1)^2}{1+g_i}},\qquad
+ \av{\frac{(g_i-1)^2}{1+g_i}}^2\le\phis .
+\]
+Consequently $\phis\ge\tfrac14\av{|g_i-1|}^4$. Equations \eqref{eq:gap} and \eqref{eq:master} give \eqref{eq:stability}. On the dimer family $\av{|g_i-1|}=|d|$, so the order at the transition is exactly four. In particular, at fixed $\rho\ge L$, chains whose energy gaps go to zero have mean absolute normalized gap deviations going to zero, even if their periods diverge.
+
+\paragraph{Scope.} The comparison covers the union of all periodic ordered configurations, with a constant independent of the period. At densities below $L$ it establishes a strict competitor to $\unif$. The identity of the unrestricted low-density minimizer and the classification of aperiodic ground states are separate questions.
+
+\paragraph{Formal verification.} The accompanying source project targets Lean 4.19.0 and a pinned mathlib revision. The statements for each period and for the union of all periods are named \texttt{fixed\_period\_exact\_threshold} and \texttt{all\_periods\_exact\_threshold}. Theorems \texttt{positions\_global} and \texttt{positions\_below} refer to the limits in \eqref{eq:energy}. The kernel proofs of \texttt{coercivity} and \texttt{quantitative\_energy} establish \eqref{eq:master} and \eqref{eq:stability}, respectively. Lean uses finite Taylor remainder bounds for the lower-density witness. The companion archive contains the full local polynomial certificates and the audit commands.
+
+\newpage
+\sechd{Appendix. Exact signs of the two local remainders}
+Let $T_1$ be the right side of \eqref{eq:contrast} minus its left side and $T_2$ the corresponding difference in \eqref{eq:local}. Their positive denominators can be chosen as
+\[
+ B_1=2ab(1+a)^2(a+b)^3(1+b)^2,\qquad
+ B_2=480a^2b^2(1+a)^2(a+b)^2(1+b)^2 .
+\]
+Write $F_j=B_jT_j$ and homogenize its two arguments separately to degree seven,
+\[
+ H_j(A,C,B,D)=\sum_{h,l=0}^7 [a^h b^l] F_j\, A^h C^{7-h} B^l D^{7-l}.
+\]
+By symmetry assume $0<a\le b$. This quadrant is covered by the following four pairs $(a,b)=(A/C,B/D)$ with $u,v\ge0$. In the mixed case the split is according to the order of $1/a-1$ and $b-1$.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Chart & $(A,C,B,D)$ & $H_1-R_1$ & $H_2-R_2$\\
+\midrule
+I   & $(1+u,1,1+u+v,1)$ & $(50,4)$ & $(65,3)$\\
+II  & $(1,1+u+v,1,1+u)$ & $(50,3)$ & $(57,80)$\\
+III & $(1,1+u,1+u+v,1)$ & $(71,4)$ & $(75,3)$\\
+IV  & $(1,1+u+v,1+u,1)$ & $(70,3)$ & $(78,80)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table records the number and minimum of the nonzero coefficients of each polynomial in $u,v$. The square $R_1=64u^2(u^2-v)^2$ is used on chart IV and $R_2=(2944+6304u)(u^2-v)^2$ on chart III. All other $R_j$ are zero. The entries are obtained by the following finite expansion in exact integers.
+\begin{quote}\small\ttfamily
+for (h,l), q in coefficients(Fj):\\
+\hspace*{1em}H += q * A**h * C**(7-h) * B**l * D**(7-l)\\
+cs = Poly(expand(H - Rj), u, v).coeffs()\\
+assert min(cs) >= 0
+\end{quote}
+The minimum check includes every represented coefficient, and omitted coefficients are zero. This proves $H_j\ge0$ on each chart. Since $C,D,B_j$ are positive, the sign transfers to $T_j$. The file \texttt{LocalRemainder.lean} contains all eight identities as explicit nonnegative polynomials, each verified by normalization in Lean. The optional regeneration script uses exact rational polynomials.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{DD} S. I. Denisov and E. S. Denisova. Ground state, vibrational spectrum, and deterministic transport of a chain of charged particles. \emph{Phys. Rev. B} \textbf{68}, 064301 (2003). \href{https://doi.org/10.1103/PhysRevB.68.064301}{doi:10.1103/PhysRevB.68.064301}.
+\bibitem{BKN} L. B\'etermin, H. Kn\"upfer and F. Nolte. Note on crystallization for alternating particle chains. \emph{J. Stat. Phys.} \textbf{181}, 803--815 (2020). \href{https://doi.org/10.1007/s10955-020-02603-2}{doi:10.1007/s10955-020-02603-2}.
+\bibitem{BST} L. B\'etermin, L. \v Samaj and I. Trav\v enec. Equidistant versus bipartite ground states for 1D classical fluids at fixed particle density. \emph{Anal. Math. Phys.} \textbf{15}, 88 (2025). \href{https://doi.org/10.1007/s13324-025-01076-4}{doi:10.1007/s13324-025-01076-4}.
+\end{thebibliography}
+\end{document}
