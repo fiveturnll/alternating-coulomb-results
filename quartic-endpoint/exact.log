@@ -1,0 +1,30 @@
+density: degree 33, 4 intervals; minimum coefficient >= 648/100000000
+  [0,1/2], [1/2,3/4], [3/4,7/8], [7/8,1]
+charge: degree 4, 1 intervals; minimum coefficient >= 24283888/100000000
+  [0,1]
+quarticEvenSmall: degree 27, 2 intervals; minimum coefficient >= 49265884928/100000000
+  [0,1/2], [1/2,1]
+quarticOddSmall: degree 25, 4 intervals; minimum coefficient >= 2301998948/100000000
+  [0,1/8], [1/8,1/4], [1/4,1/2], [1/2,1]
+quarticEvenTailSign: degree 3, 1 intervals; minimum coefficient >= 2948310000/100000000
+  [0,1]
+quarticOddTailSign: degree 3, 1 intervals; minimum coefficient >= 3079396666/100000000
+  [0,1]
+quarticEvenTailSquare: degree 5, 1 intervals; minimum coefficient >= 4662474336/100000000
+  [0,1]
+quarticOddTailSquare: degree 5, 1 intervals; minimum coefficient >= 3610383083/100000000
+  [0,1]
+fractionalDensity: degree 105, 1 intervals; minimum coefficient >= 1159/100000000
+  [0,1]
+fractionalEvenSmall: degree 27, 1 intervals; minimum coefficient >= 39478400000/100000000
+  [0,1]
+fractionalOddSmall: degree 25, 2 intervals; minimum coefficient >= 13585646262/100000000
+  [0,1/2], [1/2,1]
+fractionalEvenTailSign: degree 2, 1 intervals; minimum coefficient >= 2423893333/100000000
+  [0,1]
+fractionalOddTailSign: degree 2, 1 intervals; minimum coefficient >= 3463946666/100000000
+  [0,1]
+fractionalEvenTailSquare: degree 4, 1 intervals; minimum coefficient >= 36878178913/100000000
+  [0,1]
+fractionalOddTailSquare: degree 3, 1 intervals; minimum coefficient >= 98114855095/100000000
+  [0,1]
