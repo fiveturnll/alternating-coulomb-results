@@ -1,0 +1,40 @@
+Non-nearest block and far-nearest tail, rational ceilings
+Instantaneous other blocks 256792 / 10^9 (upper)
+Integrated other blocks 5228889 / 10^9 (upper)
+Nearest beyond six 171922 / 10^9 (upper)
+
+Finite cap bands, rational lower bounds and prefix checks
+Number of cap bands 420
+Final normalized floor 115017/100000
+Positive force credits integrated (lower) 5777983967/1000000000000
+Endpoint surplus using the uniform pointwise charge (lower) 4698583967/1000000000000
+Range of certified credit rates 1641853/10000000000 18595223/5000000000
+
+Shell constants and two continuous square covers
+Odd-shell cost ceiling in millionths 1049763
+Taylor and analytic leaves, max depth 233 27 12
+Vertex and analytic leaves, max depth 98 12 10
+
+Open and periodic dimer comparison, rational inequalities
+Uniform dimer range 2 <= p <= 2.81, internal lengths <= 1.01 isolated optimum
+Compact intervals 3875 minimum certified ratio exceeds 1014513 / 10^6
+
+Recomputation of the input data for Lean
+Lean data agree with all ten mark enclosures and all 420 computed band rates.
+
+Lean 4.19.0 clean build, --trust=0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ShortBonds.shortNeighborChecks' depends on axioms: [propext]
+'ShortBonds.bandPrimitive' does not depend on any axioms
+'ShortBonds.roundTailCeilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBonds.positiveWithinBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBonds.lowerInversePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBonds.dimerKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Periodic coordinates and exploratory open-chain search, NumPy/SciPy
+Periodic cells, changed cells, fixed-density comparisons, direct shell comparisons: 175 160 875 6
+One growing gap, periods (8, 32, 128, 512, 2048, 8192) energy excesses 0.00497784427 0.00173016169 0.000460474409 0.000116192376 2.90608241e-05 7.26180698e-06
+Open-chain search p=2.799: 56 starts, 56 optimizer successes, smallest sampled excess 3.266047919e-05 at n=2
+Open-chain search p=2.8: 56 starts, 55 optimizer successes, smallest sampled excess 0.0001640680923 at n=2
+Open-chain search p=2.82: 56 starts, 55 optimizer successes, smallest sampled excess 0.0003266244989 at n=128
+Open-chain search p=2.85: 56 starts, 56 optimizer successes, smallest sampled excess 0.0004819585134 at n=128

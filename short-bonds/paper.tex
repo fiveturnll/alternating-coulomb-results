@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype,xcolor}
+\geometry{left=27mm,right=27mm,top=23mm,bottom=24mm}
+\definecolor{ink}{HTML}{1B5360}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Short bonds and sharp crystallization thresholds in alternating Coulomb chains}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rhost}{\rho_*}
+\DeclareMathOperator{\supp}{supp}
+\allowdisplaybreaks
+\title{\bfseries Short bonds and sharp crystallization thresholds\\ in alternating Coulomb chains}
+\author{Alternating Coulomb Chain Project}
+\date{Research preprint \quad 30 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the ordered one-dimensional periodic alternating-charge chain with interactions \(r^{-p}\pm r^{-1}\), we determine the fixed-density ground-state energy for every real \(p\ge57/20=2.85\) and every positive density, allowing arbitrary positive gaps and all even periods. We lower the previous sufficient exponent from \(2.9\) by controlling the separation of short bonds during a simultaneous change of the longest gaps. At and above the equilibrium crystal density the equal-spacing configuration is the unique minimizer in each period. Below it the infimum over periods equals the equilibrium crystal energy and is approached by a growing gap. The exponent boundary for this formula belongs to \([2.798751678992\ldots,2.85]\). On the lower side we prove that for \(2\le p\le2.81\), any two neutral pairs with internal lengths at most \(1.01\) times the optimal isolated-pair length have positive total cross-interaction at every separation. Exact arithmetic certifies the continuous estimates.
+\end{abstract}
+
+\section{The density problem}
+Let \(N\ge2\) be even and let \(x_0,\ldots,x_{N-1}>0\) be consecutive gaps, extended periodically. Charges alternate in particle order. Write \(S_{ik}=\sum_{j=0}^{k-1}x_{i+j}\), \(\av{f}=N^{-1}\sum_{i=0}^{N-1}f_i\), \(a=\av{x}\), and \(\rho=a^{-1}\). The energy per particle, counting each right neighbor once, is
+\[
+ P_p=\sum_{k\ge1}\av{S_{ik}^{-p}},\qquad
+ B=\sum_{k\ge1}(-1)^{k+1}\av{S_{ik}^{-1}},\qquad E_p=P_p-B .
+\]
+The order of the Coulomb sum is part of the definition. Pairing consecutive terms gives \(B>0\). Put \(L=\log2\), \(Z_p=\zeta(p)\), \(e_p(r)=Z_pr^p-Lr\), and
+\[
+ \rhost(p)=(L/(pZ_p))^{1/(p-1)} .
+\]
+Let \(\rho_c(p)\) denote the threshold at and above which equal spacing minimizes \(E_p\) against every admissible cell of the same density. For a fixed nonconstant unit-mean shape its energy difference from equal spacing, divided by \(\rho\), is strictly increasing in \(\rho^{p-1}\). This follows from strict convexity in the first repulsive shell and Jensen's inequality in every other shell.
+
+\begin{theorem}\label{main}
+For every real \(p\ge57/20\) and every \(\rho>0\),
+\[
+ \inf_{N\ {\rm even},\,x_i>0,\,\av{x}=1/\rho} E_p
+       = e_p\big(\max\{\rho,\rhost(p)\}\big).
+\]
+For \(\rho\ge\rhost(p)\), equality in each even period holds exactly at equal spacing, up to a common translation of the positions. For \(0<\rho<\rhost(p)\), no finite period attains the infimum, and cells with one growing gap approach it. In particular \(\rho_c(p)=\rhost(p)\), with \(\rho_c(57/20)=0.415532359756\ldots\).
+\end{theorem}
+
+
+Denisov and Denisova computed the free equilibrium crystal and dimer branches in this potential \cite{DD}. B\'etermin, Kn\"upfer and Nolte derived a high-density result for \(p>q>1\) in (2.4) and discussed the Coulomb case \(q=1\) after Theorem~2.8 \cite{BKN}. The public note \cite{Dawn} gives a single-gap necessary bound, high-density sufficient estimates and a phonon threshold. Our earlier all-period proofs cover \(p\ge3\) and then \(p\ge2.9\) \cite{cubic,previous}. Here the additional interval is \([2.85,2.9)\). We retain the exponent transfer and finite-chain characterization from \cite{previous} to make the implications of the new estimate explicit. At \(p=2\) the exact threshold has a different expression \cite{square}.
+
+\section{Forces on a single coordinate}
+Write \(\mathcal F=TP_p-B\) for any \(T>0\) and \(s=p+1\).
+
+Fix one gap \(g\) and differentiate with respect to its length, varying all its periodic copies together. Let \(A_i,D_j\) be the successive distances away from the particles immediately to its left and right, with \(A_0=D_0=0\). The derivative is
+\begin{equation}\label{force}
+ H(g)=\sum_{i,j\ge0}\left[
+ \frac{(-1)^{i+j}}{(g+A_i+D_j)^2}-
+ \frac{pT}{(g+A_i+D_j)^s}\right].
+\end{equation}
+Indeed, truncation to \(k\le K\) counts each crossing of a periodic copy separately. Translate that crossing to the distinguished bond. Its original path is uniquely recovered from \(i+j+1=k\). Group each pair of consecutive left endpoints and each pair of consecutive right endpoints. The Coulomb contribution for base distance \(d\) and side lengths \(l,r\) is
+\begin{equation}\label{rect}
+ K(d,l,r)=d^{-2}-(d+l)^{-2}-(d+r)^{-2}+(d+l+r)^{-2}
+ =6\int_0^l\int_0^r(d+y+z)^{-4}\,dz\,dy .
+\end{equation}
+The rectangles in the \((A_i,D_j)\) plane have disjoint interiors, so their sum is at most \(1/g^2\). On any compact path of positive gaps with lower bound \(d_0>0\), the unfinished boundary of the triangular truncation has \(O(K)\) terms of size \(O_{d_0}(K^{-2})\). Omitted complete rectangles have total \(O_{d_0}(K^{-2})\) by integration over \(y+z\ge (K-3)d_0\). The repulsive derivative tail is bounded by \(pT d_0^{-s}\sum_{k>K}k^{-p}\). The original series converges uniformly there by the same repulsive summability and the alternating remainder. This proves \eqref{force} with the specified summation convention.
+
+
+\section{Separated short bonds and the upper cap}\label{cap}
+Set \(p=57/20\), \(s=p+1=77/20\), \(T=L/(pZ_p)\), \(m=(pT)^{1/(p-1)}\). In this section lengths are in units of \(m\), and the normalized derivative of \(N\mathcal F=N(TP_p-B)\) is \(m^2 H\). The desired upper cap in these units is \(c=9/5\). We work without a prescribed mean until Section~\ref{scaling}. Strict energy decrease is always understood for \(N\mathcal F\).
+
+\paragraph{Relaxing short gaps.}
+Since the sum of the Coulomb rectangles is at most \(t^{-2}\), a gap \(t<1\) can be raised to one with a strict decrease. For \(t\ge1\), if a neighboring gap has length \(h\), the strip \([h,h+1]\times[0,\infty)\) on that side contains no rectangle interiors. Its integral is \((t+h)^{-2}-(t+h+1)^{-2}\). Keeping two repulsive terms now bounds the normalized force above by
+\[
+ t^{-2}-t^{-s}-\big[(t+h)^{-2}-(t+h+1)^{-2}+(t+h)^{-s}\big].
+\]
+On \(1\le t\le6/5\) the first difference increases, since \(2(6/5)^{s-2}<s\). The bracket decreases in \(t+h\). For each of the following ten pairs \((a,H)\), the bound is strictly negative at \(t=a,h=H\).
+\[
+\begin{array}{c|ccccc}
+a&1.002&1.006&1.012&1.020&1.030\\ H&6.94&4.47&3.34&2.66&2.21\\
+\midrule
+a&1.045&1.060&1.075&1.090&1.110\\ H&1.82&1.58&1.41&1.29&1.16
+\end{array}
+\]
+Consequently we can impose the condition that every gap of length less than \(a\) has both neighbors at least \(H\). First raise any violating gap to \(a\). Raising another gap preserves previously established conditions. While lowering a common upper cap \(z\), restore each condition when \(z=H\) by raising every remaining gap below \(a\). All gaps then have neighbors at most \(H\), so this change also decreases energy strictly whenever it moves a gap. All ten target lengths lie below \(c\). If the initial maximum is below a cap event, one can start with a larger virtual cap.
+
+\paragraph{A floor that increases as the cap decreases.}
+Suppose all gaps are in \([b,Z]\) with \(b\ge1\). For a distinguished gap \(t\), write the alternating Laplace factor on each side as
+\(V=1-e^{-h_1 y}+e^{-(h_1+h_2)y}-\cdots\) for \(y>0\). It belongs to \([0,1]\). In the recursion
+\(V=1-e^{-h_1y}(1-e^{-h_2y}V_{\rm tail})\), increasing \(h_1\), decreasing \(h_2\), or increasing \(V_{\rm tail}\) increases \(V\). Iteration gives \(V\le(1-e^{-Zy})/(1-e^{-(Z+b)y})\), since the unresolved tail has weight at most \(e^{-2nby}\) after \(n\) pairs. The Laplace representation \(d^{-2}=\int_0^\infty y e^{-dy}\,dy\) and the complete positive Coulomb rectangles justify multiplication of the two side factors and integration. The resulting maximal Coulomb bound and a minimal repulsive estimate are
+\[
+ C(t)=\sum_{k\ge0}(k+1)K(t+k(Z+b),Z,Z),\qquad
+ R(t)=\sum_{k\ge0}(k+1)(t+kZ)^{-s}.
+\]
+Here \(k+1\) counts the pairs of indices with the same sum. If \(C(a)<R(a)\), then \(C(t)<R(t)\) for \(b\le t\le a\le6/5\). Indeed \(t^{-2}-C(t)\) is a Laplace transform of a nonnegative density, and \(R(t)-t^{-s}\) is decreasing. Subtract their sum from the increasing \(t^{-2}-t^{-s}\). The upper tail of \(C(a)\) from \(k=40\) is at most
+\[
+ \frac{6Z^2}{(Z+b)^4}\left(\frac1{2\cdot39^2}+\frac1{3\cdot39^3}\right).
+\]
+This follows from \eqref{rect}, bounding the tail by the integrals of \(x^{-3}+x^{-4}\). Discard the repulsive tail to certify any increase of the floor from \(b\) to \(a\). Each gap below \(a\) can then be raised separately. The bounds hold throughout each change.
+
+\paragraph{Controlling the loss from remote rectangles.}
+For widths \(l,r\) and base distance \(u=z+A_{2i}+D_{2j}\), all in normalized units, the normalized signed force of a block is
+\[
+ B_s(u;l,r)=K(u,l,r)-u^{-s}-(u+l)^{-s}-(u+r)^{-s}-(u+l+r)^{-s}.
+\]
+It increases with both widths. Use the width types \([1,a_1),[a_1,a_2),\ldots,[a_{10},\infty)\) from the table. Write \(l_i\) for a type's lower endpoint and \(w_i=1+H_{i+1}\) for its weight, with \(w_{10}=2\) for the last type and \(l_0=1\). On the left, a noninitial block starting at \(A_{2k}\) and having width of type \(i\) satisfies \(A_{2k}-A_{2k-2}\ge w_i\). The skipped neighboring gap is at least \(H_{i+1}\) for \(i<10\), and the previous selected width is at least one. Thus the intervals of length \(w_i\) ending at these bases are disjoint and have nonnegative left endpoints. The right side obeys the same estimate.
+
+Let \(n_{ij}\) be nonnegative decreasing upper envelopes for the negative parts of \(B_s(u;l_i,l_j)\) on \(u\ge c+2\). Extend them constantly back to \(c\) as specified below. Define
+\[
+ e_0=n_{00},\qquad e_1=\max_j n_{0j}/w_j,\qquad
+ e_2=\max_{i,j} n_{ij}/(w_iw_j).
+\]
+For a block on an axis of the index quadrant, its possible loss is bounded by the integral of \(e_1(z+x)\) over its preceding interval. This also covers the case where the initial width exceeds one, by monotonicity in width. For blocks with both indices positive, integrate \(e_2(z+x+y)\) over the product of their intervals. Monotonicity and disjoint interiors give the upper bound on all losses except the nearest block,
+\[
+ D(z)=2\int_z^\infty e_1(u)\,du+\int_z^\infty(u-z)e_2(u)\,du .
+\]
+The nearest loss for \(z\ge6\) is bounded by \(e_0(z)\). Partial integrals can be bounded by \(D(c)(v-c)\). Reversing the integration order on the whole half-line gives
+\[
+ J=\int_c^\infty D(z)\,dz
+ =2\int_c^\infty(u-c)e_1(u)\,du+
+ \tfrac12\int_c^\infty(u-c)^2 e_2(u)\,du .
+\]
+
+The envelope is constructed with rational bounds. For \(c+2\le u\le8\) one has \(B_s(u;1,1)>0\), verified on intervals of width \(1/20\). On any interval \([a,b]\) with \(a>0\) we use
+\begin{equation}\label{chord}
+ \inf B_s(\,\cdot\,;l,r)\ \ge\
+ \min\{B_s(a;l,r),B_s(b;l,r)\}-15lr(b-a)^2/a^6 .
+\end{equation}
+Indeed \(\partial_u^2 B_s\le120lr/a^6\) by \eqref{rect}. The linear interpolation error is bounded by this upper curvature times \((b-a)^2/8\).
+
+For \(u\ge8\) set \(d=(l+r)/2\), \(v=u+d\), \(\eps=4-s\). Jensen on the rectangle gives \(K\ge6lr/v^4\). Taylor expansion of the four repulsive terms about \(v\) has zero total linear part and total squared displacement \(l^2+r^2\). Thus
+\[
+ B_s(u;l,r)\ge v^{-4}\big[6lr-C(u)v^\eps\big],\qquad
+ C(u)=4+\tfrac12s(s+1)(l^2+r^2)(v/u)^6/v^2 .
+\]
+We used \(s+2<6\). The coefficient \(C\) decreases. Split every octave \([2^k,2^{k+1}]\) for \(3\le k<20\) into 64 equal intervals. On \([a,b]\), an upper bound for the negative part is
+\(\max(0,C(a)(b+d)^\eps-6lr)/(a+d)^4\). Past \(R=2^{20}\) use \(4u^{-s}\). Take the suffix maximum of the band bounds starting from \(4R^{-s}\), and extend the first value back to \(c\). On \([c,c+2)\) the extension is used only for integration over preceding intervals. For the nearest block it is used only from six onwards. The resulting envelopes are nonincreasing. The finite part of every moment is a sum of integrals of step functions. Past \(R\), use \(e_0\le4u^{-s}\), \(e_1\le2u^{-s}\), \(e_2\le u^{-s}\) and
+\(\int_R^\infty u^{k-s}\,du=R^{k+1-s}/(s-k-1)\) for \(k=0,1,2\). The file \texttt{tail.py} gives
+\[
+ 10^9D(c)<256792,\qquad 10^9J<5228889,\qquad
+ 10^9\int_6^\infty e_0(z)\,dz<171922 .
+\]
+
+\paragraph{A positive integral for every initial gap above the cap.}
+On \(c\le z\le6\), take 420 bands \([L_0,Z]\) of width \(1/100\). In descending order, starting with \(b=1\), use the preceding floor test at \(Z\) to select a certified \(a\ge b\), then set \(b=a\) for the next band. At \(z=c\) one final increase gives \(a_{\rm end}=1.15017\). At \(z>6\) only the ten width conditions and the unit floor are needed.
+
+On a band, split each immediate neighbor's possible width at \(a,a+0.02,a+0.05,a+0.10,Z\). For a pair of bins with lower endpoints \(l,r\) and upper endpoints \(U_L,U_R\), the nearest force is bounded below by \eqref{chord}. Retain additional positive contributions from the blocks of indices \(i+j=k\) with \(1\le k\le6\). Each such base lies in
+\[
+ \left[L_0+2ka,\ (1+2k)Z-
+ (Z-U_L)\mathbf1_{i>0}-(Z-U_R)\mathbf1_{j>0}\right].
+\]
+Both widths are at least \(a\). For an interval contained in \([15/4,16]\), use \eqref{chord} for \(B_s(\cdot;a,a)\) on every meeting grid cell of width \(1/20\), take their minimum, and credit its positive part. An interval extending outside the grid receives zero credit. Negative contributions have already been allowed for in \(D\). Add these credits to the signed nearest bound and take the minimum over the ten unordered pairs of bins. Denote this rational band rate by \(h\), extended as a step function on \([c,6]\). The file \texttt{finite.py} verifies
+\[
+ \int_c^6 h(z)\,dz\ \ge\ 0.005777983967,\qquad
+ \int_c^v\big(h(z)-0.000257\big)\,dz>0\quad(c<v\le6).
+\]
+For the second comparison the primitive is affine on each band. Its value is zero at \(c\) and strictly positive at all 420 subsequent endpoints. This also explains why a band with rate below \(0.000257\) near the far end is admissible.
+
+Lower the upper cap of the entire cell simultaneously to \(c\), restoring the marked inequalities and the certified floors at their finitely many events. Between events, the coordinates that move with \(z\) are exactly those whose initial normalized length exceeds \(z\). Split again at the finitely many initial lengths if necessary. The dimensionless integrated force along a coordinate starting at \(v>c\) is strictly positive. For \(v\le6\) this follows from the positive prefix bound. For \(v>6\) it is at least
+\[
+ 0.005777983967-J-\int_6^\infty e_0(z)\,dz>0.000377 .
+\]
+The coordinatewise bounds apply in the actual, simultaneously changing arrangement. Summing the integrals and multiplying by \(1/m\) gives the energy saved on the continuous portions of the path. All separate floor and mark raises contribute further energy decrease. If the largest gap was initially less than six in these units, start the sweep at six with no active coordinate until the cap meets one. The final normalized gaps are precisely the original gaps projected onto \([1.15017,c]\), since all earlier raises are below the final floor. In physical gap coordinates the final interval is contained in \(I=[0.83,1.32]\), by the constants in Appendix~\ref{cert}. This proves reduction to that interval, strictly if any gap changes.
+
+\section{Coercivity on the compact interval}\label{box}
+Set \(I=[83/100,33/25]\), \(h(x)=(x-1)^2/x\), \(j(x)=x^{-p}+p(x-1)-1\), and \(U_{ik}=S_{ik}/k\). Write
+\[
+ D_k=\av{h(U_{ik})}/k,\qquad J_k=k^{-p}\av{j(U_{ik})}.
+\]
+Both are nonnegative. The identities \(D_k=\av{S_{ik}^{-1}}+(a-2)/k\) and \(pTZ_p=L\) give the exact tangent-subtracted energy
+\begin{equation}\label{exact}
+ \mathcal F-(TZ_p-L)=T\sum_{k\ge1}J_k+\sum_{k\ge1}(-1)^kD_k .
+\end{equation}
+
+\begin{lemma}\label{odd}
+For odd \(k\ge3\) and all gaps in \(I\),
+\[
+ D_k\le w_kD_1+l_kD_{k-1}+r_kD_{k+1},
+\quad w_k=k^{-3}+\eta/(4k^2),\quad \eta=(49/215)^2,
+\]
+where \(l_k=(k+1)(k-1)^2/(2k^3)\), \(r_k=(k-1)(k+1)^2/(2k^3)\).
+\end{lemma}
+\begin{proof}
+For endpoint gaps \(v,w\) and the sum \(d\) of the \(k-1\) interior gaps, let \(U=(1/v+1/w)/2\) and \(t=(v-w)/(v+w)\). The three-distance interpolation is
+\begin{equation}\label{three}
+ \tfrac12[(d+v)^{-1}+(d+w)^{-1}]
+ \le U/k^3+l_k/d+r_k/(d+v+w)+Ut^4/(4k^2).
+\end{equation}
+Here are the algebraic details. In units of \((v+w)/2\), put \(y=1+2d/(v+w)\), \(\omega=t^2\), \(M=(y^2-\omega)/(1-\omega)\) and \(X=M/k\). The difference between the left side and the first three right-hand terms in these units, times \(k^3M(M-1)(1-\omega)\), equals \((M-ky)(k^2-M)\). Since \(M-y^2=(M-1)\omega\), it suffices to show
+\[
+ 4(X-y)(k-X)(kX-1)\le X(kX-y^2)^2.
+\]
+Here \(kX\ge y^2>1\). Outside \(y\le X\le k\) the left side is nonpositive: \(X<y\) implies \(X<k\). Inside this interval, subtracting the left side from the right gives
+\[
+ X(X-y)^2(X+y)^2+
+ 2(X-y)[X^2(X+y-2)+2](k-X)+
+ X[(X-2)^2+4(y-1)](k-X)^2\ge0 .
+\]
+This proves \eqref{three}. Since \(t^2\le\eta\) and \(Ut^2=U-2/(v+w)\le (h(v)+h(w))/2\), the last term has the required cost after averaging over starts. The identity \(1/k=k^{-3}+l_k/(k-1)+r_k/(k+1)\) cancels the affine terms when passing to \(D_k\).
+\end{proof}
+
+A portion of the third and fifth repulsive shells will pay directly for their own Coulomb terms. Indeed
+\[
+ \frac{j(x)}{h(x)}
+ =p+\frac{x^{1-p}-1+(p-1)(x-1)}{(x-1)^2}
+\]
+is decreasing, with its continuous value at one. The last quotient is the integral of \((1-u)p(p-1)[1+u(x-1)]^{-p-1}\) over \(0\le u\le1\). Its endpoint value on \(I\) gives \(j(x)\ge4.708h(x)\). Consequently \(TJ_k\ge\alpha_kD_k\) for \(\alpha_3=0.1214\), \(\alpha_5=0.0471\), and \(\alpha_k=0\) for the other odd \(k\ge3\).
+
+
+Applying Lemma~\ref{odd} to the unpaid fraction of each negative odd shell costs
+\(1+\sum_{k\ge3,\ k\ {\rm odd}}(1-\alpha_k)w_k<1.049763\) in front of \(D_1\).
+The coefficient of \(\av{h(U_{i2})}\) is \([1-(1-\alpha_3)l_3]/2>0.3697\).
+At shell four, \(1-(1-\alpha_3)r_3-(1-\alpha_5)l_5>0\). All later even coefficients are nonnegative since \(1-l_{v+1}-r_{v-1}=(5v^2-1)/[(v-1)^3(v+1)^3]>0\) for even \(v\ge4\). Apply the finite inequalities first to consecutive shells. The outstanding end term is \(O(1/k)\) since \(D_k=O(1/k)\), and the cost series converges absolutely. Retain the repulsive first and second shells using \(T>0.19697\) and \(T2^{-p}>0.02731\). Put
+\[
+ F=0.19697 j-1.0505 h,\qquad G=0.02731j+0.3697h .
+\]
+Appendix~\ref{cert} verifies the continuous two-variable estimate
+\begin{equation}\label{pair}
+ \tfrac12(F(x)+F(y))+G((x+y)/2)\ \ge 0 \qquad(x,y\in I).
+\end{equation}
+Averaging over consecutive pairs works also when \(N=2\). The reserve \(1.0505-1.049763>1/2000\) yields
+\[
+ \mathcal F-(TZ_p-L)\ \ge\ \tfrac1{2000}\av{h(x_i)}\qquad(x_i\in I).
+\]
+The cap reduction of Section~\ref{cap} now gives \(\mathcal F\ge TZ_p-L\) on all positive gaps, with equality exactly at unit gaps.
+
+\section{Scaling, all larger exponents and the fixed-density infimum}\label{scaling}
+At \(p_0=57/20\), scale any fixed cell by dividing all gaps by \(v>0\). Then \(\mathcal F(v)=Tv^{p_0}P_{p_0}-vB\). Minimizing in \(v\), using \(p_0TZ_{p_0}=L\) and the proved lower bound at every scale, yields
+\begin{equation}\label{shape}
+ B/L\le (P_{p_0}/Z_{p_0})^{1/p_0}.
+\end{equation}
+Equality is possible only for constant gaps. For clarity we give the exponent comparison for any \(p\ge r\ge2\). Write \(w_{p,k}=k^{-p}/Z_p\) and \(Y_{ik}=k/S_{ik}\). We have \(2^{p-r}Z_p\ge Z_r\): apply \(e^v\ge1+v\) termwise to \(\sum k^{-r}(2/k)^{p-r}\). Its logarithmic coefficient is positive because
+\[
+ \sum_{k\ge3}\frac{\log(k/2)}{k^2}\le
+ \frac{\log(3/2)}9+\frac{\log2}{16}+\frac{1+\log2}{4}<\log2 .
+\]
+The integral comparison uses decrease for \(x\ge4\), and one may use \(L>1/2\) in the last inequality. Increasing \(r\) decreases the negative contributions. Thus \(w_{p,k}\le w_{r,k}\) for \(k\ge2\). Convexity of \(x^{-r}\) gives \(\av{Y_{ik}^r}\le\av{Y_{i1}^r}\). Moving the missing weight to \(k=1\), then using Jensen with exponent \(p/r\) under weights \(w_{p,k}/N\), proves
+\[
+ (P_r/Z_r)^{1/r}\le(P_p/Z_p)^{1/p}.
+\]
+Strict Jensen holds if \(p>r\) and the gaps are nonconstant.
+
+For \(p\ge p_0\), put \(R=(P_p/Z_p)^{1/p}\). Shellwise Jensen gives \(R\ge\rho\), while \eqref{shape} and exponent comparison imply \(E_p\ge e_p(R)\) strictly for nonconstant gaps. The minimum of \(e_p\) on \([\rho,\infty)\) is the right side of Theorem~\ref{main}. For \(\rho<\rhost\), let \(N-1\) gaps equal \(1/\rhost\) and take the last as \(N/\rho-(N-1)/\rhost\). At fixed \(k\), at most \(k\) starting positions cross that gap when \(N>k\). The per-particle tails after \(K\) neighbors are bounded by \(\rhost^p\sum_{k>K}k^{-p}\) and \(\rhost/(K+1)\), uniformly in \(N\). Taking even \(N\to\infty\), then \(K\to\infty\), gives \(e_p(\rhost)\). The constant cell has higher energy at that density and each nonconstant finite cell satisfies the strict shape bound. In fact every minimizing sequence below threshold has periods tending to infinity. For bounded \(N\), the least gap \(\delta\) stays bounded away from zero along a bounded-energy sequence, since \(E_p\ge\delta^{-p}/N-\delta^{-1}\). Fixed total length then gives compactness and continuity of the energy, contradicting finite-period nonattainment. This proves Theorem~\ref{main}. The construction alone gives \(\rho_c(p)\ge\rhost(p)\) for every \(p>1\).
+
+\section{What the exponent boundary measures}\label{frontier}
+For an open chain of \(n\ge2\) particles with positions \(y_1<\cdots<y_n\), let
+\[
+ P^{o}_p=\frac1n\sum_{i<j}(y_j-y_i)^{-p},\qquad
+ B^{o}=\frac1n\sum_{i<j}\frac{(-1)^{j-i+1}}{y_j-y_i}.
+\]
+\begin{proposition}\label{witness}
+For each \(p>1\), equality \(\rho_c(p)=\rhost(p)\) is equivalent to
+\[
+ B^{o}/L\le (P^{o}_p/Z_p)^{1/p}
+\]
+for every finite open chain. Rational positive gaps suffice. The set of exponents of equality is \([p_\dagger,\infty)\), where
+\[
+ r_2\le p_\dagger\le 57/20,\qquad
+ 2\zeta(r_2)=(2\log2)^{r_2},\qquad r_2=2.798751679\ldots .
+\]
+\end{proposition}
+\begin{proof}
+First, the open-chain inequality is equivalent, after optimizing overall scale as in \eqref{shape}, to the lower bound \(P^o_p-B^o\ge e_p(\rhost)\) at every scale. An open strict violation persists for rational gaps by continuity. Repeating a violating finite chain with an intervening gap tending to infinity approximates its per-particle open energy. Use two copies per period when \(n\) is odd. Conversely, cut an integer number of consecutive copies of any even periodic cell to make a finite open chain. Its energy per particle tends to the periodic energy. In both limits use a common positive minimum gap, the repulsive summable tail, and the alternating remainder for each starting particle, including a start whose open chain ends before the cutoff. For each fixed shell, only a bounded number of starts near the cut matter in the second limit. This proves equivalence with the free energy bound in every periodic cell.
+
+Suppose a finite periodic cell of mean \(b\) has energy \(e_b<e_p(\rhost)\). Let \(a_*=1/\rhost\), \(f(a)=e_p(1/a)\), and assign a small rational fraction \(\eps>0\) of particles to copies of this cell. Assign the others to equal gaps of length \(a'=(a_*-\eps b)/(1-\eps)>0\). The total mean is exactly \(a_*\). Since \(f'(a_*)=0\), the weighted energy is \(f(a_*)+\eps(e_b-f(a_*))+O_b(\eps^2)<f(a_*)\). Repeat increasingly long blocks of the two phases in a common even cell with these exact fractions. For fixed \(k\) at most \(2k\) starts cross interfaces. The uniform tail bounds above imply convergence to the weighted energy. A strict violation occurs in a finite even period and persists upon a small density increase. The converse follows at once from the free lower bound at \(a_*\), monotonicity in density, and the single-gap lower bound. This proves the equivalence.
+
+Each rational finite-chain test is a closed condition on \(p\in(1,\infty)\) by continuity, hence their intersection is relatively closed. By the equivalent periodic shape inequality and the exponent comparison, sharpness propagates upward from any \(p\ge2\). The two-particle open-chain test reduces to \(2Z_p\le(2L)^p\). Its left side decreases strictly and its right side increases strictly, so every \(1<p<r_2\) fails. The crossing was already identified in \cite{DD}. Together with Theorem~\ref{main} this establishes the closed half-line and its enclosure.
+\end{proof}
+The result gives sharpness at the unknown endpoint itself. Determining whether \(p_\dagger=r_2\), and determining the other fixed-density thresholds below \(p_\dagger\) beyond the known \(p=2\) case, remain open.
+
+
+\section{An excluded class of competitors at the lower endpoint}
+The dimer crossing supplies a necessary condition. A separate test below rules out a family of aggregates as a way to improve that condition. This result uses the physical energy \(E_p=P_p-B\). The optimal isolated unlike pair has length \(d_p=p^{1/(p-1)}\) and energy per particle \(e_D=-(p-1)/(2p d_p)\).
+
+\begin{proposition}\label{dimer}
+Let \(2\le p\le2.81\). Partition an even open chain into consecutive neutral pairs. Suppose each internal length is at most \(1.01\,d_p\). For arbitrary positive gaps between pairs, its energy per particle is at least \(e_D\), strictly so if there are at least two pairs. The same lower bound holds strictly for each finite even periodic cell admitting this pairing. In particular, at \(r_2\le p\le2.81\) these competitors cannot go below the equilibrium crystal energy \(e_p(\rhost)\).
+\end{proposition}
+\begin{proof}
+Consider any two pairs, consecutive or otherwise. They have the same orientation. In units \(d_p\) let their internal lengths be \(l,r\), and let \(u\) be the distance between their closest endpoints. The four cross-interactions multiplied by \(d_p\) sum to
+\[
+ \frac{u^{-p}+(u+l)^{-p}+(u+r)^{-p}+(u+l+r)^{-p}}p
+ -\big[u^{-1}-(u+l)^{-1}-(u+r)^{-1}+(u+l+r)^{-1}\big].
+\]
+The bracket is \(\int_0^l\int_0^r2(u+x+y)^{-3}\,dy\,dx\), increasing in both widths. The repulsion decreases in each, so it suffices to prove positivity at \(l=r=A=1.01\). Set \(t=u/A\). The required inequality is
+\[
+ t^{-p}+2(t+1)^{-p}+(t+2)^{-p}
+ >pA^{p-1}\frac{2}{t(t+1)(t+2)}.
+\]
+For \(t\le1/4\), the last fraction is at most \(1/t\) and \(t^{1-p}\ge4>2.81 A^{1.81}\). For \(t\ge8\), Jensen bounds the left side below by \(4(t+1)^{-p}\). The ratio of this lower bound to the fraction is
+\(2(1-(t+1)^{-2})(t+1)^{3-p}\ge2(1-1/81)9^{0.19}>2.81 A^{1.81}\).
+For \([1/4,8]\), \texttt{dimers.py} checks 3875 intervals of width \(1/500\), using the repulsion at the right endpoint and the decreasing fraction at the left endpoint. A lower enclosure for each \(x^{-p}\) uses exponent \(2\) if \(x<1\) and \(2.81\) otherwise. The ratio of the resulting lower and upper bounds exceeds \(1.014513\) on all these intervals. This proves strict positivity at every separation and for independent internal lengths anywhere in the stated range.
+
+The internal energy of each pair is at least \(2e_D\). Add the positive interactions between every two pairs. For a periodic cell, cut after whole pairs across many periods and pass to the limit as in Proposition~\ref{witness}. Even retaining just adjacent-pair cross-interactions gives a strictly positive excess per particle, since the pairing pattern is periodic. Finally \(e_D\ge e_p(\rhost)\) exactly for \(p\ge r_2\), by the uniform-chain and dimer energies. This proves the last assertion.
+\end{proof}
+This comparison leaves configurations with unrestricted internal lengths and odd open chains in the finite-witness test. It gives no exact critical density in the remaining exponent interval.
+
+\appendix
+\section{Reproducible finite comparisons}\label{cert}
+The constants and intervals in inequalities are rational. For an outward enclosure of \(x^{a/b}\) with \(x>0\) rational, write \(x^a=u/v\) and select the integer \(n\) satisfying
+\(n^b\le\lfloor10^{14b}u/v\rfloor<(n+1)^b\). The endpoints are \(n/10^{14}\) and \((n+1)/10^{14}\). Compute \(\zeta(p)\) using 256 terms and bound its tail between \(257^{1-p}/(p-1)\) and \(256^{1-p}/(p-1)\). For \(\log2\), take 12 terms of \(2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)\) with a geometric remainder bound. These checks give \(T>0.19697\), \(1.14m>0.83\), \(1.8m<1.32\) and all the shell coefficients used in Section~\ref{box}. The odd-shell cost beyond odd 101 is bounded by half the integral from 101 of the decreasing weight.
+
+In \texttt{bounds.py}, a 15-step rational bisection selects a floor on a dyadic mesh. The rounded-down candidate must pass the rational comparison \(C(a)<R(a)\) with its explicit tail bound. In \texttt{tail.py} the step envelope is rounded upwards on a \(10^{-49}\) mesh. In \texttt{finite.py} both the signed nearest bound and positive credits are rounded down on a \(10^{-10}\) mesh. The data in \texttt{ShortData.lean} record the ten power witnesses and 420 band rates calculated from these bounds. Lean 4.19.0 checks the neighbor-force inequalities, the real inverse-power implication, all signed prefix comparisons, their extension across affine segments, the final sum, and the neutral-pair Coulomb identity. The proofs of the continuous force bounds input to those prefix comparisons use the analytic estimates and rational programs in Section~\ref{cap}.
+
+Two finite covers prove \eqref{pair} over the real square \(I^2\). Write \(E(x,y)\) for its left side. Since \(F''\ge-3\) on \(I\) and \(G''\ge0\), at a rectangle center \((v,w)\) with half-widths \(r_1,r_2\) one has
+\[
+ E(x,y)\ge E(v,w)-r_1|\partial_1 E(v,w)|-r_2|\partial_2 E(v,w)|
+                 -\tfrac34(r_1^2+r_2^2).
+\]
+For \(x\le1\), the curvature bound follows from \(0.19697p(p+1)>2(1.0505)\). For \(x\ge1\) the negative contribution is at worst \(-2(1.0505)>-3\). Use rational bounds on values and slopes. If both upper endpoints are at most \(1.04\), decreasing \(j/h\) and \(0.19697j(1.04)>1.0505h(1.04)\) give \(E\ge0\) directly. Otherwise bisect a longest unverified edge. This yields 233 Taylor rectangles and 27 smaller-argument rectangles.
+
+A second cover uses the minimum of all four vertex values and upper bounds \(M_i\) for the pure second derivatives of \(E\), giving the lower bound \(\min_{\rm vertices} E-\sum_i\max(0,M_i)(2r_i)^2/8\). For \(f(x)=t j(x)+c_1 h(x)\), use \(f''=tp(p+1)x^{-p-2}+2c_1x^{-3}\), bounding the power above by \(\max(a^{-4},a^{-5})\) for an interval with left endpoint \(a\). The vertex routine uses separate integer comparisons for the power enclosure and the opposite tie order for splitting. It terminates with 98 interpolation rectangles and 12 smaller-argument rectangles. Both routines are in \texttt{box.py}.
+
+The program \texttt{coordinates.py} checks the periodic energy using an image sum. Open-chain searches from 224 initial configurations with up to 128 particles returned positive energy excesses at the four tested exponents. These optimizations have no claim of global optimality. The infinite-period limits, continuous path arguments and transfer to every larger real exponent use the analytic proof. The full theorem from the particle coordinates is not yet formalized end to end in Lean. The companion verification record includes the exact scope of each check. OpenAI Codex assisted the project with derivations, writing and verification code.
+
+\begin{thebibliography}{9}
+\bibitem{DD} S. I. Denisov and E. S. Denisova, Ground state, vibrational spectrum, and deterministic transport of a chain of charged particles, \emph{Phys. Rev. B} \textbf{68} (2003), 064301. \href{https://doi.org/10.1103/PhysRevB.68.064301}{doi:10.1103/PhysRevB.68.064301}.
+\bibitem{BKN} L. B\'etermin, H. Kn\"upfer and F. Nolte, Note on crystallization for alternating particle chains, \emph{J. Stat. Phys.} \textbf{181} (2020), 803--815. \href{https://doi.org/10.1007/s10955-020-02603-2}{doi:10.1007/s10955-020-02603-2}.
+\bibitem{Dawn} \emph{Crystallization of alternating Coulomb chains under compression}, public manuscript, 28 November 2026, revision \texttt{30e7a31}. \href{https://github.com/Dawninglsw/alternating-coulomb-chain/blob/30e7a316ba3135cded84e35ccc65e84be5ce17b2/paper/letter.tex}{Versioned text}.
+\bibitem{cubic} Alternating Coulomb Chain Project, Exact crystallization thresholds for real exponents \(p\ge3\), project preprint, 2026, revision \texttt{5ca1478}. \href{https://github.com/fiveturnll/alternating-coulomb-results/tree/5ca147887fdf6fcc94e8634ab193baff5c89aa0e/cubic-global}{Proof and certificates}.
+\bibitem{square} Alternating Coulomb Chain Project, The sharp crystallization density of an alternating Coulomb chain, project preprint, 2026. \href{https://github.com/fiveturnll/alternating-coulomb-results/tree/5ca147887fdf6fcc94e8634ab193baff5c89aa0e/inverse-square}{Manuscript and formal proof}.
+\bibitem{previous} Alternating Coulomb Chain Project, Sharp crystallization thresholds for alternating Coulomb chains with subcubic repulsion, research preprint, revision \texttt{0557371}. \href{https://github.com/fiveturnll/alternating-coulomb-results/tree/0557371bde67d9e1c0cba1e8166f798d79d84320/subcubic}{Versioned proof at \(p=2.9\)}.
+\end{thebibliography}
+\end{document}
