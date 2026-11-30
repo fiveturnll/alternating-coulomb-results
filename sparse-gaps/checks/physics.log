@@ -1,0 +1,3 @@
+120 geometry/integration cases, 40 direct energy cases
+max absolute errors for positive count, signed count, dipole Green, derivative: [8.88178420e-15 4.52970994e-14 1.06581410e-14 1.63568803e-09]
+max absolute error for cutoff 24N (each under its explicit tail bound): 2.712932545745339e-05

@@ -1,0 +1,17 @@
+pairs audited
+triples audited
+four audited
+six_all audited
+f4_12 audited
+f4_14 audited
+f4_16 audited
+f4_18 audited
+n8all audited
+m : orbit count, leaf cells, independent recalculations
+2 14 488 67
+3 66 63494 426
+4 279 5958396 1953
+5 1 28227 7
+7 1 12419196 7
+total 361 18469801 2460
+tree bytes 4617588 sha256 bd6b2573497bf1f73ca9d0bd72e35d26cdbfb123f261b8cf27c90b0978df1606

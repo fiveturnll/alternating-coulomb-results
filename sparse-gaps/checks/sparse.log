@@ -1,0 +1,4 @@
+separation 1, cells 361, diagonal lower 16868582/1e8 at [256,None], cross lower 6970261/1e8, effective lower 20353713/1e8
+separation 2, cells 361, diagonal lower 24909804/1e8 at [256,None], cross lower 11653655/1e8, effective lower 30736632/1e8
+separation 3, cells 361, diagonal lower 26843947/1e8 at [0,1/40], cross lower 13516464/1e8, effective lower 33602180/1e8
+24/125 < log(2)/(3*zeta(3)); 1/(2*log(2)) < 3/4.
